@@ -37,7 +37,7 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
    <div class="field"><label>Email</label><input id="signupEmail" type="email" placeholder="name@company.com"></div>
    <div class="field"><label>Password (minimum 6 characters)</label><input id="signupPassword" type="password" minlength="6"></div>
    <div class="auth-actions"><button id="signupBtn">Create account</button><button class="secondary" id="showLogin">Back to login</button></div>
-   <p class="small muted">New accounts are created with the User role. Admin can assign RM, SRM or Accessories Department access from Supabase.</p>
+   <p class="small muted">New accounts are created as Pending. Admin assigns RM, SRM or SM and reporting hierarchy.</p>
   </div>
  </div>
 </div>
@@ -45,10 +45,10 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
  <header class="topbar"><div class="topinner"><div class="brand">ACCESSORIES<span> DESK</span></div><div style="display:flex;align-items:center;gap:14px"><div class="user-meta" id="userMeta"></div><button class="secondary" id="logoutBtn">Logout</button></div></div></header>
  <div class="wrap"><div class="layout">
   <aside class="sidebar no-print">
-   <button class="navbtn active" data-page="dashboard">▦ Dashboard</button>
+   <button class="navbtn active" data-page="dashboard" id="dashboardNav">▦ Dashboard</button>
    <button class="navbtn" data-page="newRequest">＋ New Request</button>
    <button class="navbtn" data-page="requests">▤ All Requests</button>
-   <button class="navbtn" data-page="reports" id="reportsNav">▧ Reports</button>
+   <button class="navbtn" data-page="reports" id="reportsNav">▧ MSGA Reports</button>
    <button class="navbtn" data-page="catalog">◇ Accessories Master</button>
    <button class="navbtn" data-page="department" id="departmentNav">✓ Issue Desk</button>
    <button class="navbtn" data-page="approvals" id="approvalNav">⌁ Discount Approvals</button>
@@ -90,14 +90,14 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
     <div class="panel hidden" id="requestDetailPanel"><div class="pagehead"><div><h2 id="detailTitle">Request Details</h2><div class="small muted" id="detailSub"></div></div><div class="right"><button class="secondary" onclick="printRequest()">Print</button><button class="secondary" onclick="closeRequestDetail()">Close</button></div></div><div id="requestDetail"></div></div>
    </section>
    <section id="reports" class="section">
-    <div class="pagehead"><div><h1>Reports & Request Search</h1><div class="muted small">Filter requests by date range and find them by request number, customer or chassis number.</div></div><button class="secondary" onclick="window.print()">Print Report</button></div>
+    <div class="pagehead"><div><h1>MSGA Reports</h1><div class="muted small">Team-wise MSGA summary with date range, request search and DDL calculation.</div></div><button class="secondary" onclick="window.print()">Print Report</button></div>
     <div class="panel"><div class="grid3">
      <div class="field"><label>From Date</label><input id="reportFrom" type="date"></div>
      <div class="field"><label>To Date</label><input id="reportTo" type="date"></div>
      <div class="field"><label>Search Request / Customer / Chassis</label><input id="reportSearch" placeholder="Enter request no, customer name or chassis no"></div>
     </div><div class="toolbar"><select id="reportStatus"><option value="all">All Status</option><option value="Pending">Pending</option><option value="Partial">Processing</option><option value="Completed">Completed</option></select><button id="runReportBtn">Generate Report</button><button class="secondary" id="clearReportBtn">Clear Filters</button></div>
-    <div class="report-kpis"><div class="report-kpi"><div class="small muted">Total Requests</div><b id="reportCount">0</b></div><div class="report-kpi"><div class="small muted">Accessories Requested</div><b id="reportItems">0</b></div><div class="report-kpi"><div class="small muted">Net Amount</div><b id="reportAmount">₹0.00</b></div></div>
-    <div id="reportResults" class="table-wrap"><div class="empty">Choose filters and generate report.</div></div></div>
+    <div class="report-kpis"><div class="report-kpi"><div class="small muted">Total Requests</div><b id="reportCount">0</b></div><div class="report-kpi"><div class="small muted">Accessories Requested</div><b id="reportItems">0</b></div><div class="report-kpi"><div class="small muted">Net Amount</div><b id="reportAmount">₹0.00</b></div><div class="report-kpi"><div class="small muted">DDL Price (Net ÷ 1.49)</div><b id="reportDDL">₹0.00</b></div></div>
+    <div id="reportResults" class="table-wrap"><div class="empty">Choose filters and generate report.</div></div><h2 style="margin-top:18px">MSGA Team Summary</h2><div id="reportTeamSummary" class="table-wrap"></div></div>
    </section>
    <section id="catalog" class="section">
     <div class="pagehead"><div><h1>Accessories Master</h1><div class="muted small">All signed-in users can add accessories to the shared catalogue</div></div></div>
@@ -120,7 +120,7 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
     <div class="panel hidden" id="issueDetailPanel"><div class="pagehead"><div><h2 id="issueDetailTitle">Issue Details</h2><div class="small muted" id="issueDetailSub"></div></div><button class="secondary" onclick="closeIssueDetail()">Close</button></div><div id="issueDetail"></div></div>
    </section>
    <section id="approvals" class="section"><div class="pagehead"><div><h1>Discount Approval Desk</h1><div class="muted small">Only the assigned approval authority can approve or reject a request.</div></div></div><div class="panel"><div id="approvalList"></div></div></section>
-   <section id="users" class="section"><div class="pagehead"><div><h1>User & Role Management</h1><div class="muted small">Admin only. Assign access to each registered user.</div></div></div><div class="panel"><div id="userList"></div></div><div class="panel"><h2>Discount Approval Matrix</h2><p class="small muted">Default levels: 0–2% Accessories Manager, above 2–5% GM Accessories, above 5–8% MD, above 8% CA. Admin can edit rows directly in Supabase table accessory_discount_matrix.</p><div id="matrixList"></div></div></section>
+   <section id="users" class="section"><div class="pagehead"><div><h1>Team & User Management</h1><div class="muted small">Create groups, assign RM → SRM → SM reporting hierarchy and activate new accounts.</div></div></div><div class="panel"><h2>Create Group / Subgroup</h2><div class="grid3"><div class="field"><label>Group Name</label><input id="newGroupName" placeholder="e.g. Gorakhpur Sales"></div><div class="field"><label>Subgroup Name</label><input id="newSubgroupName" placeholder="e.g. Team A"></div><div class="field" style="justify-content:end"><button id="createGroupBtn">＋ Create Group</button></div></div><div id="groupList"></div></div><div class="panel"><h2>Registered Users – Assign Role & Reporting Manager</h2><div id="userList"></div></div><div class="panel"><h2>Discount Approval Matrix</h2><p class="small muted">Default levels: 0–2% Accessories Manager, above 2–5% GM Accessories, above 5–8% MD, above 8% CA. Admin can edit rows directly in Supabase table accessory_discount_matrix.</p><div id="matrixList"></div></div></section>
   </main>
  </div></div>
 </div>
@@ -140,9 +140,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s||'').trim().toLowerCase();
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3600)}
 function authMsg(msg){$('authMessage').textContent=msg;$('authMessage').classList.remove('hidden')}
-function role(){return currentProfile?.role||'user'}
-function isDepartment(){return ['admin','department'].includes(role())}
-function canApprove(){return ['admin','accessories_manager','gm_accessories','md','ca'].includes(role())}
+function role(){return currentProfile?.role||'pending'}
+function isSalesRole(){return ['RM','SRM','SM'].includes(role().toUpperCase())}
+function canSeeReports(){return ['ADMIN','RM','SRM','SM'].includes(role().toUpperCase())}
+function isDepartment(){return ['admin','department'].includes(role().toLowerCase())}
+function canApprove(){return ['admin','accessories_manager','gm_accessories','md','ca'].includes(role().toLowerCase())}
 function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function setAuthMode(signup){$('loginFields').classList.toggle('hidden',signup);$('signupFields').classList.toggle('hidden',!signup);$('authMessage').classList.add('hidden')}
 $('showSignup').onclick=()=>setAuthMode(true);$('showLogin').onclick=()=>setAuthMode(false);
@@ -159,10 +161,10 @@ async function loadProfile(user){
  let {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).maybeSingle();
  if(error)throw error;
  if(!data){
-  const {data:created,error:insertError}=await supabase.from('profiles').insert({id:user.id,full_name:user.user_metadata?.full_name||user.email?.split('@')[0]||'User',email:user.email,role:'user'}).select().single();
+  const {data:created,error:insertError}=await supabase.from('profiles').insert({id:user.id,full_name:user.user_metadata?.full_name||user.email?.split('@')[0]||'User',email:user.email,role:'pending'}).select().single();
   if(insertError)throw insertError; data=created;
  }
- return {id:data.id,name:data.full_name||user.email, email:data.email||user.email, role:data.role||'user'};
+ return {id:data.id,name:data.full_name||user.email, email:data.email||user.email, role:data.role||'pending', managerId:data.manager_id||null, groupId:data.group_id||null};
 }
 async function enterApp(user){
  currentUser=user;
@@ -171,22 +173,26 @@ async function enterApp(user){
   currentProfile=await loadProfile(user);
   $('authView').classList.add('hidden');$('appView').classList.remove('hidden');
   $('userMeta').textContent=`${currentProfile.name||user.email} • ${role().toUpperCase()}`;
+  const rr=role().toUpperCase();
   $('departmentNav').classList.toggle('hidden',!isDepartment());
-  $('approvalNav').classList.toggle('hidden',!canApprove());$('usersNav').classList.toggle('hidden',role()!=='admin');
-  const isBasicUser=role()==='user';
-  document.querySelector('[data-page=dashboard]').classList.toggle('hidden',isBasicUser);
-  $('reportsNav').classList.toggle('hidden',isBasicUser);
-  document.querySelector('[data-page=catalog]').classList.toggle('hidden',isBasicUser);
-  $('requestAddAccessoryBtn').classList.toggle('hidden',isBasicUser);
-  $('catalog').classList.toggle('hidden',isBasicUser);
-  $('dashboard').classList.toggle('hidden',isBasicUser);
+  $('approvalNav').classList.toggle('hidden',!canApprove());$('usersNav').classList.toggle('hidden',role().toLowerCase()!=='admin');
+  const pending=rr==='PENDING';
+  $('dashboardNav').classList.toggle('hidden',rr!=='ADMIN');
+  $('reportsNav').classList.toggle('hidden',!canSeeReports());
+  document.querySelector('[data-page=catalog]').classList.toggle('hidden',rr!=='ADMIN'&&rr!=='DEPARTMENT');
+  $('requestAddAccessoryBtn').classList.toggle('hidden',rr!=='ADMIN'&&rr!=='DEPARTMENT');
+  $('catalog').classList.toggle('hidden',rr!=='ADMIN'&&rr!=='DEPARTMENT');
+  $('dashboard').classList.toggle('hidden',rr!=='ADMIN');
+  $('newRequest').classList.toggle('hidden',!['RM','SRM','ADMIN'].includes(rr));
+  $('requests').classList.toggle('hidden',!['RM','SRM','SM','ADMIN'].includes(rr));
+  if(pending){toast('Your account is waiting for Admin role assignment.');} 
   await loadAllData();
   if(realtimeChannel)await supabase.removeChannel(realtimeChannel);
   realtimeChannel=supabase.channel('accessories-desk-live')
    .on('postgres_changes',{event:'*',schema:'public',table:'accessories'},()=>loadAllData())
    .on('postgres_changes',{event:'*',schema:'public',table:'accessory_requests'},()=>loadAllData())
    .subscribe();
-  showPage(role()==='user'?'newRequest':'dashboard');
+  showPage(rr==='ADMIN'?'dashboard':(['RM','SRM'].includes(rr)?'newRequest':(rr==='SM'?'reports':'requests')));
  }catch(e){toast(errorText(e));await supabase.auth.signOut();}
 }
 $('loginBtn').onclick=async()=>{try{const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;}catch(e){authMsg(errorText(e))}};
@@ -200,21 +206,30 @@ $('logoutBtn').onclick=async()=>{const {error}=await supabase.auth.signOut();if(
 supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>enterApp(session?.user||null),0)});
 async function loadAllData(){
  let requestQuery=supabase.from('accessory_requests').select('*').order('created_at',{ascending:false});
- if(role()==='user') requestQuery=requestQuery.eq('created_by',currentUser.id);
+ const rr=role().toUpperCase();
+ if(rr==='RM') requestQuery=requestQuery.eq('created_by',currentUser.id);
+ else if(rr==='SRM') requestQuery=requestQuery.or(`srm_id.eq.${currentUser.id},created_by.eq.${currentUser.id}`);
+ else if(rr==='SM') requestQuery=requestQuery.or(`sm_id.eq.${currentUser.id},created_by.eq.${currentUser.id}`);
+ else if(rr==='PENDING') requestQuery=requestQuery.eq('created_by',currentUser.id);
  const [{data:a,error:ae},{data:r,error:re}]=await Promise.all([
   supabase.from('accessories').select('*').order('name'), requestQuery
  ]);
  if(ae)throw ae;if(re)throw re;
  accessories=(a||[]).map(x=>({id:x.id,name:x.name,model:x.model,variant:x.variant,category:x.category,partNumber:x.part_number,price:Number(x.price||0),imageUrl:x.image_url||null,notes:x.notes,active:x.active,createdBy:x.created_by,createdByName:x.created_by_name,createdAt:x.created_at}));
- requests=(r||[]).map(x=>({id:x.id,requestNo:x.request_no,year:x.request_year,model:x.model,variant:x.variant,vehicleNo:x.vehicle_no,chassisNo:x.chassis_no,customerName:x.customer_name,mobile:x.mobile,rmName:x.rm_name,srmName:x.srm_name,remarks:x.remarks,note:x.note,items:x.items||[],status:x.status,createdBy:x.created_by,createdByName:x.created_by_name,createdAt:x.created_at,updatedAt:x.updated_at,issuedBy:x.issued_by,issuedByName:x.issued_by_name,issuedAt:x.issued_at,grossTotal:Number(x.gross_total||0),discountType:x.discount_type||'none',discountInput:Number(x.discount_input||0),discountAmount:Number(x.discount_amount||0),effectiveDiscountPct:Number(x.effective_discount_pct||0),netTotal:Number(x.net_total||0),approvalStatus:x.approval_status||'not_required',approvalLevel:Number(x.approval_level||0),approvalRole:x.approval_role,approvalNote:x.approval_note,quotationNo:x.quotation_no}));
+ requests=(r||[]).map(x=>({id:x.id,requestNo:x.request_no,year:x.request_year,model:x.model,variant:x.variant,vehicleNo:x.vehicle_no,chassisNo:x.chassis_no,customerName:x.customer_name,mobile:x.mobile,rmName:x.rm_name,srmName:x.srm_name,smName:x.sm_name,remarks:x.remarks,note:x.note,items:x.items||[],status:x.status,createdBy:x.created_by,createdByName:x.created_by_name,createdAt:x.created_at,updatedAt:x.updated_at,issuedBy:x.issued_by,issuedByName:x.issued_by_name,issuedAt:x.issued_at,grossTotal:Number(x.gross_total||0),discountType:x.discount_type||'none',discountInput:Number(x.discount_input||0),discountAmount:Number(x.discount_amount||0),effectiveDiscountPct:Number(x.effective_discount_pct||0),netTotal:Number(x.net_total||0),approvalStatus:x.approval_status||'not_required',approvalLevel:Number(x.approval_level||0),approvalRole:x.approval_role,approvalNote:x.approval_note,quotationNo:x.quotation_no,rmId:x.rm_id,srmId:x.srm_id,smId:x.sm_id}));
  renderCatalog();renderRequestCatalog();renderRequestTables();fillModelOptions();renderDashboard();
 }
 window.showPage=page=>{
- if(role()==='user'&&!['newRequest','requests'].includes(page)){toast('User role can access only New Request and All Requests.');return}
- if(page==='reports'&&!['admin','department'].includes(role())){toast('Reports access required.');return}
+ const rr=role().toUpperCase();
+ if(rr==='PENDING'&&page!=='requests'){toast('Your account is awaiting Admin role assignment.');return}
+ if(rr==='RM'&&!['newRequest','requests','reports'].includes(page)){toast('RM access is limited to New Request, All Requests and MSGA Reports.');return}
+ if(rr==='SRM'&&!['newRequest','requests','reports'].includes(page)){toast('SRM access is limited to New Request, All Requests and MSGA Reports.');return}
+ if(rr==='SM'&&page!=='reports'){toast('SM can access MSGA Reports only.');return}
+ if(rr!=='ADMIN'&&rr!=='RM'&&rr!=='SRM'&&rr!=='SM'&&page!=='requests'&&page!=='newRequest'){toast('Your account is awaiting Admin role assignment.');return}
+ if(page==='reports'&&!canSeeReports()){toast('MSGA Reports access required.');return}
  if(page==='department'&&!isDepartment()){toast('Only Accessories Department or Admin can open Issue Desk.');return}
  if(page==='approvals'&&!canApprove()){toast('Approval authority access required.');return}
- if(page==='users'&&role()!=='admin'){toast('Admin access required.');return}
+ if(page==='users'&&role().toLowerCase()!=='admin'){toast('Admin access required.');return}
  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  if(page==='newRequest')renderRequestCatalog();if(page==='requests')renderRequestTables();if(page==='reports')renderReports();if(page==='department')renderIssueDesk();if(page==='approvals')renderApprovals();if(page==='users')renderUsers();
 };
@@ -228,7 +243,7 @@ function statusPill(s){return `<span class="pill ${(s||'Pending').toLowerCase()}
 function dateText(ts){try{const d=new Date(ts);return isNaN(d)?'-':d.toLocaleDateString('en-IN')}catch{return '-'}}
 function renderRequestTables(){const term=norm($('requestSearch')?.value);const status=$('statusFilter')?.value||'all';const filtered=requests.filter(r=>(status==='all'||r.status===status)&&(!term||[r.requestNo,r.model,r.variant,r.customerName,r.chassisNo,r.vehicleNo].some(v=>norm(v).includes(term))));if($('allRequests'))$('allRequests').innerHTML=requestTable(filtered);if($('recentRequests'))$('recentRequests').innerHTML=requestTable(requests.slice(0,7),false);renderIssueDesk()}
 $('requestSearch').addEventListener('input',renderRequestTables);$('statusFilter').addEventListener('change',renderRequestTables);
-function renderReports(){const from=$('reportFrom')?.value||'',to=$('reportTo')?.value||'',term=norm($('reportSearch')?.value),status=$('reportStatus')?.value||'all';const list=requests.filter(r=>{const d=new Date(r.createdAt);const day=new Date(d.getFullYear(),d.getMonth(),d.getDate());const start=from?new Date(from+'T00:00:00'):null;const end=to?new Date(to+'T23:59:59'):null;return(!start||day>=start)&&(!end||day<=end)&&(status==='all'||r.status===status)&&(!term||[r.requestNo,r.customerName,r.chassisNo].some(v=>norm(v).includes(term)));});$('reportCount').textContent=list.length;$('reportItems').textContent=list.reduce((n,r)=>n+(r.items||[]).reduce((a,x)=>a+Number(x.qty||0),0),0);$('reportAmount').textContent=money(list.reduce((n,r)=>n+Number(r.netTotal||0),0));$('reportResults').innerHTML=list.length?requestTable(list):'<div class="empty">No matching requests found.</div>';}
+function renderReports(){const from=$('reportFrom')?.value||'',to=$('reportTo')?.value||'',term=norm($('reportSearch')?.value),status=$('reportStatus')?.value||'all';const list=requests.filter(r=>{const d=new Date(r.createdAt);const day=new Date(d.getFullYear(),d.getMonth(),d.getDate());const start=from?new Date(from+'T00:00:00'):null;const end=to?new Date(to+'T23:59:59'):null;return(!start||day>=start)&&(!end||day<=end)&&(status==='all'||r.status===status)&&(!term||[r.requestNo,r.customerName,r.chassisNo].some(v=>norm(v).includes(term)));});const net=list.reduce((n,r)=>n+Number(r.netTotal||0),0);$('reportCount').textContent=list.length;$('reportItems').textContent=list.reduce((n,r)=>n+(r.items||[]).reduce((a,x)=>a+Number(x.qty||0),0),0);$('reportAmount').textContent=money(net);$('reportDDL').textContent=money(net/1.49);$('reportResults').innerHTML=list.length?`<table><thead><tr><th>Request No.</th><th>Date</th><th>Customer</th><th>Model</th><th>RM</th><th>SRM</th><th>Net Amount</th><th>DDL Price</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.requestNo)}</td><td>${dateText(r.createdAt)}</td><td>${esc(r.customerName||'-')}</td><td>${esc(r.model)}</td><td>${esc(r.rmName||r.createdByName||'-')}</td><td>${esc(r.srmName||'-')}</td><td>${money(r.netTotal)}</td><td>${money(Number(r.netTotal||0)/1.49)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No matching requests found.</div>';const by=new Map();list.forEach(r=>{const k=[r.smName||'Unassigned SM',r.srmName||'Unassigned SRM',r.rmName||r.createdByName||'Unassigned RM'].join(' / ');const x=by.get(k)||{name:k,count:0,net:0};x.count++;x.net+=Number(r.netTotal||0);by.set(k,x)});$('reportTeamSummary').innerHTML=by.size?`<table><thead><tr><th>SM / SRM / RM Team</th><th>Requests</th><th>Net Amount</th><th>DDL Price</th></tr></thead><tbody>${[...by.values()].sort((a,b)=>b.net-a.net).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.count}</td><td>${money(x.net)}</td><td>${money(x.net/1.49)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No team data for this period.</div>';}
 $('runReportBtn').addEventListener('click',renderReports);['reportFrom','reportTo','reportSearch','reportStatus'].forEach(id=>$(id).addEventListener(id==='reportSearch'?'input':'change',renderReports));$('clearReportBtn').addEventListener('click',()=>{['reportFrom','reportTo','reportSearch'].forEach(id=>$(id).value='');$('reportStatus').value='all';renderReports()});
 
 async function uploadAccessoryImage(file, model, name){
@@ -261,7 +276,7 @@ function renderRequestCatalog(){
 }
 window.updateSelectedCount=()=>{$('selectedCount').textContent=document.querySelectorAll('.acc-check:checked').length+' selected'};
 window.resetRequestForm=()=>{['reqModel','reqVariant','reqVehicleNo','reqChassis','reqCustomer','reqMobile','reqRM','reqSRM','reqRemarks','reqNote'].forEach(id=>$(id).value='');$('discountType').value='none';$('discountInput').value='0';renderRequestCatalog();updatePricePreview()};
-$('saveRequestBtn').onclick=async()=>{try{
+$('saveRequestBtn').onclick=async()=>{try{if(!['RM','SRM','ADMIN'].includes(role().toUpperCase()))throw Error('Only RM and SRM can create requests.');
  const model=$('reqModel').value.trim(),variant=$('reqVariant').value.trim();if(!model||!variant)throw Error('Vehicle Model and Variant are required.');
  const chosen=[...document.querySelectorAll('.acc-check:checked')].map(ch=>{const a=accessories.find(x=>x.id===ch.dataset.id);const qty=Number(document.querySelector(`[data-qty="${ch.dataset.id}"]`)?.value||1);return a?{accessoryId:a.id,name:a.name,category:a.category||'',qty:Math.max(1,Math.min(99,qty)),issuedQty:0,unitPrice:Number(a.price||0),lineTotal:Number(a.price||0)*Math.max(1,Math.min(99,qty))}:null}).filter(Boolean);if(!chosen.length)throw Error('Please select at least one accessory.');
  const payload={model,variant,vehicle_no:$('reqVehicleNo').value.trim(),chassis_no:$('reqChassis').value.trim(),customer_name:$('reqCustomer').value.trim(),mobile:$('reqMobile').value.trim(),rm_name:$('reqRM').value.trim(),srm_name:$('reqSRM').value.trim(),remarks:$('reqRemarks').value.trim(),note:$('reqNote').value.trim(),items:chosen,discount_type:$('discountType').value,discount_input:Number($('discountInput').value||0)};
@@ -287,7 +302,7 @@ $('requestCatalog').addEventListener('input',e=>{if(e.target.matches('.qty'))upd
 // Excel import: expected headers are shown above the file picker.
 $('downloadTemplateBtn').onclick=()=>{const ws=XLSX.utils.json_to_sheet([{'Accessory Name':'Seat Cover','Model':'Swift','Price':12500,'Variant':'','Category':'Interior','Part Number':'','Notes':'Sample','Image File':''}]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Accessories');XLSX.writeFile(wb,'Accessories_Import_Template.xlsx')};
 $('importExcelBtn').onclick=async()=>{try{
- if(role()!=='admin')throw Error('Only Admin can bulk import accessories.');
+ if(role().toLowerCase()!=='admin')throw Error('Only Admin can bulk import accessories.');
  const f=$('excelFile').files[0];if(!f)throw Error('Please select an Excel file.');
  const imageFiles=[...($('importImages').files||[])];const imageMap=new Map(imageFiles.map(x=>[norm(x.name),x]));
  const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});if(!rows.length)throw Error('Excel sheet is empty.');
@@ -304,10 +319,13 @@ $('importExcelBtn').onclick=async()=>{try{
  }
  await loadAllData();toast(`${done} accessories imported/updated; ${photos} photos uploaded; ${skipped} rows skipped.`);
  }catch(e){toast(errorText(e))}};
-async function renderApprovals(){const box=$('approvalList');if(!box)return;const list=requests.filter(r=>r.approvalStatus==='pending'&&(role()==='admin'||r.approvalRole===role()));box.innerHTML=list.length?list.map(r=>`<div class="approval-card"><b>${esc(r.requestNo)}</b> • ${esc(r.model)} / ${esc(r.variant)}<p class="small">Customer: ${esc(r.customerName||'-')} | Discount: ${money(r.discountAmount)} (${Number(r.effectiveDiscountPct||0).toFixed(2)}%) | Net: ${money(r.netTotal)}</p><p class="small">Awaiting: ${esc(r.approvalRole||'')}</p><input id="approvalNote_${r.id}" class="inline-input" placeholder="Approval remarks (optional)"><div class="right" style="margin-top:9px"><button class="danger" onclick="decideApproval('${r.id}','rejected')">Reject</button><button onclick="decideApproval('${r.id}','approved')">Approve</button><button class="secondary" onclick="openRequest('${r.id}')">View</button></div></div>`).join(''):'<div class="empty">No discount approvals are pending for your role.</div>'}
+async function renderApprovals(){const box=$('approvalList');if(!box)return;const list=requests.filter(r=>r.approvalStatus==='pending'&&(role().toLowerCase()==='admin'||r.approvalRole===role()));box.innerHTML=list.length?list.map(r=>`<div class="approval-card"><b>${esc(r.requestNo)}</b> • ${esc(r.model)} / ${esc(r.variant)}<p class="small">Customer: ${esc(r.customerName||'-')} | Discount: ${money(r.discountAmount)} (${Number(r.effectiveDiscountPct||0).toFixed(2)}%) | Net: ${money(r.netTotal)}</p><p class="small">Awaiting: ${esc(r.approvalRole||'')}</p><input id="approvalNote_${r.id}" class="inline-input" placeholder="Approval remarks (optional)"><div class="right" style="margin-top:9px"><button class="danger" onclick="decideApproval('${r.id}','rejected')">Reject</button><button onclick="decideApproval('${r.id}','approved')">Approve</button><button class="secondary" onclick="openRequest('${r.id}')">View</button></div></div>`).join(''):'<div class="empty">No discount approvals are pending for your role.</div>'}
 window.decideApproval=async(id,decision)=>{try{const remarks=$(`approvalNote_${id}`)?.value||null;const {error}=await supabase.rpc('decide_accessory_discount',{p_request_id:id,p_decision:decision,p_remarks:remarks});if(error)throw error;await loadAllData();renderApprovals();toast(`Discount ${decision}.`)}catch(e){toast(errorText(e))}};
-async function renderUsers(){const box=$('userList');if(!box||role()!=='admin')return;const {data,error}=await supabase.from('profiles').select('id,full_name,email,role').order('full_name');if(error){box.innerHTML=`<div class="notice warn">${esc(errorText(error))}</div>`;return}const roles=['user','department','accessories_manager','gm_accessories','md','ca','admin'];box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Save</th></tr></thead><tbody>${(data||[]).map(u=>`<tr><td>${esc(u.full_name||'-')}</td><td>${esc(u.email||'-')}</td><td><select id="role_${u.id}">${roles.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${r}</option>`).join('')}</select></td><td><button onclick="saveUserRole('${u.id}')">Update</button></td></tr>`).join('')}</tbody></table></div>`;const {data:m}=await supabase.from('accessory_discount_matrix').select('*').order('approval_level');$('matrixList').innerHTML=(m||[]).map(x=>`<div class="small">Level ${x.approval_level}: ${x.min_discount_pct}% – ${x.max_discount_pct}% → <b>${esc(x.approver_role)}</b> ${x.active?'(Active)':'(Inactive)'}</div>`).join('')||'No approval matrix rows found.'}
-window.saveUserRole=async id=>{try{const r=$(`role_${id}`).value;const {error}=await supabase.rpc('admin_set_accessory_user_role',{p_user_id:id,p_role:r});if(error)throw error;toast('User role updated.');}catch(e){toast(errorText(e))}};
+let cachedProfiles=[];let cachedGroups=[];
+async function renderUsers(){const box=$('userList');if(!box||role().toLowerCase()!=='admin')return;const [{data,error},{data:groups,gerror}]=await Promise.all([supabase.from('profiles').select('id,full_name,email,role,manager_id,group_id').order('full_name'),supabase.from('accessory_groups').select('*').eq('active',true).order('group_name')]);if(error){box.innerHTML=`<div class="notice warn">${esc(errorText(error))}</div>`;return}if(gerror){box.innerHTML=`<div class="notice warn">Run the latest reporting hierarchy SQL first: ${esc(errorText(gerror))}</div>`;return}cachedProfiles=data||[];cachedGroups=groups||[];const roles=['pending','RM','SRM','SM','admin','department','accessories_manager','gm_accessories','md','ca'];const options=(arr,val)=>arr.map(x=>`<option value="${x.id}" ${val===x.id?'selected':''}>${esc(x.full_name||x.email||x.id)}</option>`).join('');box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Group / Subgroup</th><th>Reporting To</th><th>Save</th></tr></thead><tbody>${cachedProfiles.map(u=>{const managers=cachedProfiles.filter(m=>m.id!==u.id&&['SRM','SM'].includes(String(m.role||'').toUpperCase()));return `<tr><td>${esc(u.full_name||'-')}</td><td>${esc(u.email||'-')}</td><td><select id="role_${u.id}">${roles.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${r}</option>`).join('')}</select></td><td><select id="group_${u.id}"><option value="">No group</option>${cachedGroups.map(g=>`<option value="${g.id}" ${u.group_id===g.id?'selected':''}>${esc(g.group_name)}${g.subgroup_name?' / '+esc(g.subgroup_name):''}</option>`).join('')}</select></td><td><select id="manager_${u.id}"><option value="">No manager</option>${options(managers,u.manager_id)}</select></td><td><button onclick="saveReportingUser('${u.id}')">Save</button></td></tr>`}).join('')}</tbody></table></div>`;$('groupList').innerHTML=cachedGroups.length?`<div class="small muted">${cachedGroups.map(g=>`${esc(g.group_name)}${g.subgroup_name?' / '+esc(g.subgroup_name):''}`).join(' • ')}</div>`:'<div class="small muted">No groups created yet.</div>';const {data:m}=await supabase.from('accessory_discount_matrix').select('*').order('approval_level');$('matrixList').innerHTML=(m||[]).map(x=>`<div class="small">Level ${x.approval_level}: ${x.min_discount_pct}% – ${x.max_discount_pct}% → <b>${esc(x.approver_role)}</b> ${x.active?'(Active)':'(Inactive)'}</div>`).join('')||'No approval matrix rows found.'}
+$('createGroupBtn').onclick=async()=>{try{if(role().toLowerCase()!=='admin')throw Error('Admin only.');const group_name=$('newGroupName').value.trim(),subgroup_name=$('newSubgroupName').value.trim();if(!group_name)throw Error('Enter a group name.');const {error}=await supabase.from('accessory_groups').insert({group_name,subgroup_name:subgroup_name||null,active:true,created_by:currentUser.id});if(error)throw error;$('newGroupName').value='';$('newSubgroupName').value='';await renderUsers();toast('Group created.')}catch(e){toast(errorText(e))}};
+window.saveReportingUser=async id=>{try{const p=cachedProfiles.find(x=>x.id===id);const newRole=$(`role_${id}`).value;const managerId=$(`manager_${id}`).value||null;const groupId=$(`group_${id}`).value||null;if(newRole==='RM'&&managerId&&!cachedProfiles.some(x=>x.id===managerId&&x.role==='SRM'))throw Error('RM must report to an SRM. Set the manager role to SRM first.');if(newRole==='SRM'&&managerId&&!cachedProfiles.some(x=>x.id===managerId&&x.role==='SM'))throw Error('SRM must report to an SM. Set the manager role to SM first.');if(!['RM','SRM'].includes(newRole)&&managerId)throw Error('Only RM and SRM can be assigned a reporting manager.');const {error}=await supabase.rpc('admin_assign_reporting_profile',{p_user_id:id,p_role:newRole,p_manager_id:managerId,p_group_id:groupId});if(error)throw error;await renderUsers();toast('Role and reporting hierarchy updated.')}catch(e){toast(errorText(e))}};
+
 
 </script>
 </body>
