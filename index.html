@@ -87,7 +87,7 @@
      <div class="field"><label>Notes (optional)</label><input id="accNotes" placeholder="Description"></div>
      <div class="field"><label>Accessory Photo</label><input id="accImage" type="file" accept="image/*"><span class="small muted">JPG, PNG or WEBP. Photo is stored with this accessory.</span></div>
     </div><div class="right"><button id="addAccessoryBtn">＋ Add Accessory</button></div></div>
-    <div class="panel"><h2>Excel Bulk Import</h2><p class="small muted">Excel columns: Accessory Name, Model, Variant, Category, Part Number, Price, Notes, Image File. Select the matching image files below; Image File must exactly match each image filename. Existing same Name + Model + Variant rows will be updated.</p><div class="toolbar"><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"><input id="importImages" type="file" accept="image/*" multiple><button id="importExcelBtn">Import Excel + Photos</button><button class="secondary" id="downloadTemplateBtn">Download Template</button></div><div class="small muted">Tip: Put the photo filename in the Excel Image File column (example: seat-cover.jpg), then select those photo files together with the Excel sheet.</div></div>
+    <div class="panel"><h2>Excel Bulk Import</h2><p class="small muted">Required Excel columns: Accessory Name, Model, Price. Optional columns: Variant, Category, Part Number, Notes, Image File. Variant, Part Number and photos are optional; missing values will be saved blank and a placeholder will be shown when no photo is available. Existing same Name + Model + Variant rows will be updated.</p><div class="toolbar"><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"><input id="importImages" type="file" accept="image/*" multiple><button id="importExcelBtn">Import Excel + Photos</button><button class="secondary" id="downloadTemplateBtn">Download Template</button></div><div class="small muted">Optional photos: if you want to import photos, put each filename in Image File (example: seat-cover.jpg) and select the matching image files. You can also import without any photos.</div></div>
     <div class="panel"><h2>Accessories Catalogue</h2><div class="toolbar"><input id="catalogSearch" placeholder="Search name, model, variant..."><select id="catalogModelFilter"><option value="all">All Models</option></select></div><div id="catalogTable" class="table-wrap"><div class="empty">Loading catalogue...</div></div></div>
    </section>
    <section id="department" class="section">
@@ -247,7 +247,7 @@ $('discountType').addEventListener('change',updatePricePreview);$('discountInput
 const oldUpdateCount=window.updateSelectedCount;window.updateSelectedCount=()=>{oldUpdateCount();updatePricePreview()};
 $('requestCatalog').addEventListener('input',e=>{if(e.target.matches('.qty'))updatePricePreview()});
 // Excel import: expected headers are shown above the file picker.
-$('downloadTemplateBtn').onclick=()=>{const ws=XLSX.utils.json_to_sheet([{'Accessory Name':'Seat Cover','Model':'Swift','Variant':'VXi','Category':'Interior','Part Number':'ABC-001','Price':12500,'Notes':'Sample','Image File':'seat-cover.jpg'}]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Accessories');XLSX.writeFile(wb,'Accessories_Import_Template.xlsx')};
+$('downloadTemplateBtn').onclick=()=>{const ws=XLSX.utils.json_to_sheet([{'Accessory Name':'Seat Cover','Model':'Swift','Price':12500,'Variant':'','Category':'Interior','Part Number':'','Notes':'Sample','Image File':''}]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Accessories');XLSX.writeFile(wb,'Accessories_Import_Template.xlsx')};
 $('importExcelBtn').onclick=async()=>{try{
  if(role()!=='admin')throw Error('Only Admin can bulk import accessories.');
  const f=$('excelFile').files[0];if(!f)throw Error('Please select an Excel file.');
@@ -256,11 +256,12 @@ $('importExcelBtn').onclick=async()=>{try{
  let done=0,photos=0,skipped=0;
  for(const row of rows){
   const get=(...keys)=>{for(const k of keys){const found=Object.keys(row).find(x=>norm(x)===norm(k));if(found)return row[found]}return ''};
-  const name=String(get('Accessory Name','Name')).trim(),model=String(get('Model')).trim(),variant=String(get('Variant')).trim(),price=Number(get('Price','Unit Price')||0),imageFileName=String(get('Image File','Image Filename','Photo')||'').trim();
-  if(!name||!model||!variant||!Number.isFinite(price)||price<0){skipped++;continue}
-  let imageUrl=null;if(imageFileName){const img=imageMap.get(norm(imageFileName));if(!img)throw Error(`Photo not selected or filename mismatch: ${imageFileName}`);imageUrl=await uploadAccessoryImage(img,model,name);photos++;}
+  const name=String(get('Accessory Name','Name')).trim(),model=String(get('Model')).trim(),variant=String(get('Variant')||'').trim(),priceRaw=get('Price','Unit Price'),price=Number(priceRaw),imageFileName=String(get('Image File','Image Filename','Photo')||'').trim();
+  // Only Accessory Name, Model and Price are required. Variant, Part Number and Image are optional.
+  if(!name||!model||priceRaw===''||priceRaw===null||priceRaw===undefined||!Number.isFinite(price)||price<0){skipped++;continue}
+  let imageUrl=null;if(imageFileName){const img=imageMap.get(norm(imageFileName));if(img){imageUrl=await uploadAccessoryImage(img,model,name);photos++;}}
   const payload={name,model,variant,category:String(get('Category')||''),part_number:String(get('Part Number','Part No')||''),price,notes:String(get('Notes')||''),active:true,created_by:currentUser.id,created_by_name:currentProfile.name||currentUser.email};if(imageUrl)payload.image_url=imageUrl;
-  const existing=accessories.find(a=>norm(a.name)===norm(name)&&norm(a.model)===norm(model)&&norm(a.variant)===norm(variant));
+  const existing=accessories.find(a=>norm(a.name)===norm(name)&&norm(a.model)===norm(model)&&norm(a.variant||'')===norm(variant));
   const q=existing?await supabase.from('accessories').update(payload).eq('id',existing.id):await supabase.from('accessories').insert(payload);if(q.error)throw q.error;done++;
  }
  await loadAllData();toast(`${done} accessories imported/updated; ${photos} photos uploaded; ${skipped} rows skipped.`);
