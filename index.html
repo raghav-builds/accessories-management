@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessories Desk</title>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--line:#e4e9f1;--muted:#667085;--green:#138a52;--red:#c0392b}*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#182230}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#e9eef7;color:#23344d}button.danger{background:#b42318}button:disabled{opacity:.55;cursor:not--allowed}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1440px;margin:auto;padding:20px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);background:#fff;padding:28px;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #172b4d12}.brand{font-weight:800;font-size:23px;color:var(--navy)}.brand span{color:var(--blue)}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:13px;font-weight:650;color:#344054}.field input,.field select,.field textarea,.inline-input{width:100%;border:1px solid #d0d7e2;border-radius:9px;padding:10px 11px;background:white;min-width:0}.field textarea{min-height:75px;resize:vertical}.auth-actions{display:flex;gap:9px;margin-top:16px}.auth-actions button{flex:1}.topbar{background:var(--navy);color:white}.topinner{max-width:1440px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.topbar .brand{color:white}.topbar .brand span{color:#8db5ff}.user-meta{font-size:12px;color:#d7e0ee}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;margin-top:18px}.sidebar,.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:14px}.sidebar{padding:12px;height:max-content;position:sticky;top:15px}.navbtn{display:flex;width:100%;text-align:left;gap:10px;align-items:center;background:transparent;color:#344054;margin:3px 0}.navbtn.active{background:#eaf1ff;color:#1749a6}.content{min-width:0}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 16px}.pagehead h1{font-size:23px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px}.stat .num{font-size:25px;font-weight:800;margin-top:6px}.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{border:1px solid #d0d7e2;border-radius:9px;padding:9px 10px;background:white}.toolbar input{min-width:180px;flex:1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:#667085;font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:#fafbfc}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;background:#eef2f7;color:#475467}.pill.pending{background:#fff2d6;color:#935b00}.pill.partial{background:#e9f2ff;color:#175cd3}.pill.completed{background:#dcfae6;color:#067647}.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item-card{border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;align-items:center;gap:9px}.item-card input[type=checkbox]{width:17px;height:17px}.item-card .item-name{font-weight:650;font-size:13px}.item-card .item-sub{font-size:11px;color:var(--muted);margin-top:3px}.qty{width:68px;margin-left:auto;border:1px solid #d0d7e2;border-radius:7px;padding:7px}.notice{padding:11px 13px;background:#eff6ff;border:1px solid #bfdbfe;color:#1749a6;border-radius:10px;font-size:13px;margin-bottom:13px}.notice.warn{background:#fff7e8;border-color:#fedf89;color:#854d0e}.empty{padding:30px;text-align:center;color:var(--muted)}.right{display:flex;gap:8px;justify-content:flex-end}.toast{position:fixed;right:20px;bottom:20px;background:#172b4d;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 6px 25px #0002;z-index:20;max-width:min(420px,calc(100vw - 40px))}.section{display:none}.section.active{display:block}.request-items{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.request-item-row{display:grid;grid-template-columns:1fr 90px 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.request-item-row:last-child{border:0}.issue-input{width:85px;padding:7px;border:1px solid #d0d7e2;border-radius:7px}.mobile-nav{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.navbtn{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:12px}.topinner{padding:12px}.user-meta{display:none}.stats{gap:8px}.stat{padding:11px}.stat .num{font-size:21px}.grid2,.grid3,.item-grid{grid-template-columns:1fr}.pagehead{align-items:flex-start;flex-direction:column}.request-item-row{grid-template-columns:1fr 70px 90px}.panel{padding:13px}}
+@media print{.topbar,.sidebar,.no-print,button{display:none!important}.layout{display:block}.panel{border:0}.wrap{padding:0}.section{display:none!important}#requests.section.active{display:block!important}}
+</style>
+</head>
+<body>
+<div id="authView" class="login-wrap">
+ <div class="login-card">
+  <div class="brand">ACCESSORIES<span> DESK</span></div><p class="muted">Dealership Accessories Request System</p>
+  <div id="authMessage" class="notice hidden"></div>
+  <div id="loginFields">
+   <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="name@company.com" autocomplete="username"></div>
+   <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password"></div>
+   <div class="auth-actions"><button id="loginBtn">Login</button><button class="secondary" id="showSignup">Create account</button></div>
+  </div>
+  <div id="signupFields" class="hidden">
+   <div class="field"><label>Full Name</label><input id="signupName" placeholder="Your name"></div>
+   <div class="field"><label>Email</label><input id="signupEmail" type="email" placeholder="name@company.com"></div>
+   <div class="field"><label>Password (minimum 6 characters)</label><input id="signupPassword" type="password" minlength="6"></div>
+   <div class="auth-actions"><button id="signupBtn">Create account</button><button class="secondary" id="showLogin">Back to login</button></div>
+   <p class="small muted">New accounts are created with the User role. Admin can assign RM, SRM or Accessories Department access from Supabase.</p>
+  </div>
+ </div>
+</div>
+<div id="appView" class="hidden">
+ <header class="topbar"><div class="topinner"><div class="brand">ACCESSORIES<span> DESK</span></div><div style="display:flex;align-items:center;gap:14px"><div class="user-meta" id="userMeta"></div><button class="secondary" id="logoutBtn">Logout</button></div></div></header>
+ <div class="wrap"><div class="layout">
+  <aside class="sidebar no-print">
+   <button class="navbtn active" data-page="dashboard">▦ Dashboard</button>
+   <button class="navbtn" data-page="newRequest">＋ New Request</button>
+   <button class="navbtn" data-page="requests">▤ All Requests</button>
+   <button class="navbtn" data-page="catalog">◇ Accessories Master</button>
+   <button class="navbtn" data-page="department" id="departmentNav">✓ Issue Desk</button>
+  </aside>
+  <main class="content">
+   <section id="dashboard" class="section active">
+    <div class="pagehead"><div><h1>Dashboard</h1><div class="muted small">Live overview of accessories requests</div></div><button onclick="showPage('newRequest')">＋ Create Request</button></div>
+    <div class="stats"><div class="stat"><div class="muted small">Total Requests</div><div class="num" id="statTotal">0</div></div><div class="stat"><div class="muted small">Pending</div><div class="num" id="statPending">0</div></div><div class="stat"><div class="muted small">Processing</div><div class="num" id="statPartial">0</div></div><div class="stat"><div class="muted small">Completed</div><div class="num" id="statCompleted">0</div></div></div>
+    <div class="panel"><h2>Recent Requests</h2><div id="recentRequests" class="table-wrap"><div class="empty">Loading requests...</div></div></div>
+   </section>
+   <section id="newRequest" class="section">
+    <div class="pagehead"><div><h1>Create Accessories Request</h1><div class="muted small">Select vehicle, then choose accessories and quantities</div></div></div>
+    <div class="panel"><h2>Vehicle & Customer Details</h2>
+     <div class="grid3">
+      <div class="field"><label>Vehicle Model *</label><input id="reqModel" list="modelOptions" placeholder="e.g. Swift"><datalist id="modelOptions"></datalist></div>
+      <div class="field"><label>Variant *</label><input id="reqVariant" list="variantOptions" placeholder="e.g. VXi"><datalist id="variantOptions"></datalist></div>
+      <div class="field"><label>Vehicle Number</label><input id="reqVehicleNo" placeholder="UP xx XX 1234"></div>
+      <div class="field"><label>Chassis Number</label><input id="reqChassis" placeholder="Chassis number"></div>
+      <div class="field"><label>Customer Name</label><input id="reqCustomer" placeholder="Customer name"></div>
+      <div class="field"><label>Customer Mobile</label><input id="reqMobile" inputmode="numeric" maxlength="10" placeholder="10 digit mobile"></div>
+      <div class="field"><label>RM Name</label><input id="reqRM" placeholder="RM name"></div>
+      <div class="field"><label>SRM Name</label><input id="reqSRM" placeholder="SRM name"></div>
+      <div class="field"><label>Remarks</label><input id="reqRemarks" placeholder="Optional remarks"></div>
+     </div>
+    </div>
+    <div class="panel"><div class="pagehead"><div><h2 style="margin:0">Select Accessories</h2><div class="small muted">Only accessories matching selected model and variant are shown, plus common accessories.</div></div><span class="pill" id="selectedCount">0 selected</span></div>
+     <div class="toolbar"><input id="catalogSearchReq" placeholder="Search accessories..."><button class="secondary" onclick="showPage('catalog')">＋ Add New Accessory</button></div>
+     <div id="requestCatalog" class="item-grid"><div class="empty">Select a model and variant to view accessories.</div></div>
+     <div class="field"><label>Additional Note</label><textarea id="reqNote" placeholder="Any special instructions..."></textarea></div>
+     <div class="right"><button class="secondary" onclick="resetRequestForm()">Clear</button><button id="saveRequestBtn">Save Request & Generate Number</button></div>
+    </div>
+   </section>
+   <section id="requests" class="section">
+    <div class="pagehead"><div><h1>All Requests</h1><div class="muted small">Search and track request status</div></div><button class="secondary" onclick="window.print()">Print List</button></div>
+    <div class="panel"><div class="toolbar"><input id="requestSearch" placeholder="Search request no, model, customer, chassis..."><select id="statusFilter"><option value="all">All Status</option><option value="Pending">Pending</option><option value="Partial">Processing</option><option value="Completed">Completed</option></select></div><div id="allRequests" class="table-wrap"><div class="empty">Loading...</div></div></div>
+    <div class="panel hidden" id="requestDetailPanel"><div class="pagehead"><div><h2 id="detailTitle">Request Details</h2><div class="small muted" id="detailSub"></div></div><div class="right"><button class="secondary" onclick="printRequest()">Print</button><button class="secondary" onclick="closeRequestDetail()">Close</button></div></div><div id="requestDetail"></div></div>
+   </section>
+   <section id="catalog" class="section">
+    <div class="pagehead"><div><h1>Accessories Master</h1><div class="muted small">All signed-in users can add accessories to the shared catalogue</div></div></div>
+    <div class="panel"><h2>Add New Accessory</h2><div class="grid3">
+     <div class="field"><label>Accessory Name *</label><input id="accName" placeholder="e.g. Seat Cover"></div>
+     <div class="field"><label>Vehicle Model *</label><input id="accModel" list="modelOptions" placeholder="e.g. Swift"></div>
+     <div class="field"><label>Variant *</label><input id="accVariant" placeholder="e.g. VXi or All"></div>
+     <div class="field"><label>Category</label><input id="accCategory" placeholder="Interior / Exterior / Utility"></div>
+     <div class="field"><label>Part Number (optional)</label><input id="accPart" placeholder="Part number"></div>
+     <div class="field"><label>Notes (optional)</label><input id="accNotes" placeholder="Description"></div>
+    </div><div class="right"><button id="addAccessoryBtn">＋ Add Accessory</button></div></div>
+    <div class="panel"><h2>Accessories Catalogue</h2><div class="toolbar"><input id="catalogSearch" placeholder="Search name, model, variant..."><select id="catalogModelFilter"><option value="all">All Models</option></select></div><div id="catalogTable" class="table-wrap"><div class="empty">Loading catalogue...</div></div></div>
+   </section>
+   <section id="department" class="section">
+    <div class="pagehead"><div><h1>Accessories Issue Desk</h1><div class="muted small">Enter the quantity physically issued from store</div></div></div>
+    <div class="panel"><div class="toolbar"><input id="issueSearch" placeholder="Search request number / vehicle / chassis"><select id="issueStatus"><option value="notcomplete">Pending & Processing</option><option value="all">All Requests</option><option value="Pending">Pending only</option><option value="Partial">Processing only</option><option value="Completed">Completed only</option></select></div><div id="issueRequests" class="table-wrap"></div></div>
+    <div class="panel hidden" id="issueDetailPanel"><div class="pagehead"><div><h2 id="issueDetailTitle">Issue Details</h2><div class="small muted" id="issueDetailSub"></div></div><button class="secondary" onclick="closeIssueDetail()">Close</button></div><div id="issueDetail"></div></div>
+   </section>
+  </main>
+ </div></div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Paste the Project URL and publishable key from Supabase: Project Settings > API.
+const SUPABASE_URL = 'https://nhrtfqskmtlsfufkfphj.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YZBQDMIAkYVesvU--5Te5g_w9HLii0f';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+let currentUser=null, currentProfile=null, accessories=[], requests=[], selectedRequest=null, realtimeChannel=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').trim().toLowerCase();
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3600)}
+function authMsg(msg){$('authMessage').textContent=msg;$('authMessage').classList.remove('hidden')}
+function role(){return currentProfile?.role||'user'}
+function isDepartment(){return ['admin','department'].includes(role())}
+function setAuthMode(signup){$('loginFields').classList.toggle('hidden',signup);$('signupFields').classList.toggle('hidden',!signup);$('authMessage').classList.add('hidden')}
+$('showSignup').onclick=()=>setAuthMode(true);$('showLogin').onclick=()=>setAuthMode(false);
+function errorText(e){
+ const m=e?.message||String(e||'Something went wrong.');
+ if(/Invalid login credentials/i.test(m))return 'Email or password is incorrect.';
+ if(/already registered|User already registered/i.test(m))return 'This email is already registered.';
+ if(/Password should be/i.test(m))return 'Password must contain at least 6 characters.';
+ if(/row-level security|permission denied|not allowed/i.test(m))return 'Access denied. Please check your Supabase RLS policies and user role.';
+ if(/Failed to fetch|NetworkError/i.test(m))return 'Network or Supabase connection problem. Check your Project URL and publishable key.';
+ return m;
+}
+async function loadProfile(user){
+ let {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).maybeSingle();
+ if(error)throw error;
+ if(!data){
+  const {data:created,error:insertError}=await supabase.from('profiles').insert({id:user.id,full_name:user.user_metadata?.full_name||user.email?.split('@')[0]||'User',email:user.email,role:'user'}).select().single();
+  if(insertError)throw insertError; data=created;
+ }
+ return {id:data.id,name:data.full_name||user.email, email:data.email||user.email, role:data.role||'user'};
+}
+async function enterApp(user){
+ currentUser=user;
+ if(!user){currentProfile=null;$('authView').classList.remove('hidden');$('appView').classList.add('hidden');if(realtimeChannel){await supabase.removeChannel(realtimeChannel);realtimeChannel=null;}return;}
+ try{
+  currentProfile=await loadProfile(user);
+  $('authView').classList.add('hidden');$('appView').classList.remove('hidden');
+  $('userMeta').textContent=`${currentProfile.name||user.email} • ${role().toUpperCase()}`;
+  $('departmentNav').classList.toggle('hidden',!isDepartment());
+  await loadAllData();
+  if(realtimeChannel)await supabase.removeChannel(realtimeChannel);
+  realtimeChannel=supabase.channel('accessories-desk-live')
+   .on('postgres_changes',{event:'*',schema:'public',table:'accessories'},()=>loadAllData())
+   .on('postgres_changes',{event:'*',schema:'public',table:'accessory_requests'},()=>loadAllData())
+   .subscribe();
+  showPage('dashboard');
+ }catch(e){toast(errorText(e));await supabase.auth.signOut();}
+}
+$('loginBtn').onclick=async()=>{try{const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;}catch(e){authMsg(errorText(e))}};
+$('signupBtn').onclick=async()=>{try{
+ const name=$('signupName').value.trim();if(!name)throw Error('Please enter your name.');
+ const {data,error}=await supabase.auth.signUp({email:$('signupEmail').value.trim(),password:$('signupPassword').value,options:{data:{full_name:name}}});
+ if(error)throw error;
+ if(data.session){await enterApp(data.user);}else{authMsg('Account created. Check your email to confirm the account, then log in. If email confirmation is disabled, you can log in now.');}
+ }catch(e){authMsg(errorText(e))}};
+$('logoutBtn').onclick=async()=>{const {error}=await supabase.auth.signOut();if(error)toast(errorText(error));};
+supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>enterApp(session?.user||null),0)});
+async function loadAllData(){
+ const [{data:a,error:ae},{data:r,error:re}]=await Promise.all([
+  supabase.from('accessories').select('*').order('name'),
+  supabase.from('accessory_requests').select('*').order('created_at',{ascending:false})
+ ]);
+ if(ae)throw ae;if(re)throw re;
+ accessories=(a||[]).map(x=>({id:x.id,name:x.name,model:x.model,variant:x.variant,category:x.category,partNumber:x.part_number,notes:x.notes,active:x.active,createdBy:x.created_by,createdByName:x.created_by_name,createdAt:x.created_at}));
+ requests=(r||[]).map(x=>({id:x.id,requestNo:x.request_no,year:x.request_year,model:x.model,variant:x.variant,vehicleNo:x.vehicle_no,chassisNo:x.chassis_no,customerName:x.customer_name,mobile:x.mobile,rmName:x.rm_name,srmName:x.srm_name,remarks:x.remarks,note:x.note,items:x.items||[],status:x.status,createdBy:x.created_by,createdByName:x.created_by_name,createdAt:x.created_at,updatedAt:x.updated_at,issuedBy:x.issued_by,issuedByName:x.issued_by_name,issuedAt:x.issued_at}));
+ renderCatalog();renderRequestCatalog();renderRequestTables();fillModelOptions();renderDashboard();
+}
+window.showPage=page=>{
+ if(page==='department'&&!isDepartment()){toast('Only Accessories Department or Admin can open Issue Desk.');return}
+ document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='newRequest')renderRequestCatalog();if(page==='requests')renderRequestTables();if(page==='department')renderIssueDesk();
+};
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function fillModelOptions(){const models=[...new Set(accessories.map(a=>a.model).filter(Boolean))].sort();$('modelOptions').innerHTML=models.map(x=>`<option value="${esc(x)}">`).join('');$('catalogModelFilter').innerHTML='<option value="all">All Models</option>'+models.map(x=>`<option>${esc(x)}</option>`).join('');updateVariantOptions()}
+function updateVariantOptions(){const m=norm($('reqModel').value);const variants=[...new Set(accessories.filter(a=>norm(a.model)===m).map(a=>a.variant).filter(v=>v&&norm(v)!=='all'))].sort();$('variantOptions').innerHTML=variants.map(x=>`<option value="${esc(x)}">`).join('')}
+$('reqModel').addEventListener('input',()=>{updateVariantOptions();renderRequestCatalog()});$('reqVariant').addEventListener('input',renderRequestCatalog);$('catalogSearchReq').addEventListener('input',renderRequestCatalog);
+function renderDashboard(){const count=s=>requests.filter(r=>r.status===s).length;$('statTotal').textContent=requests.length;$('statPending').textContent=count('Pending');$('statPartial').textContent=count('Partial');$('statCompleted').textContent=count('Completed');$('recentRequests').innerHTML=requestTable(requests.slice(0,7),false)}
+function requestTable(list,actions=true){if(!list.length)return '<div class="empty">No requests found.</div>';return `<table><thead><tr><th>Request No.</th><th>Date</th><th>Vehicle</th><th>Customer</th><th>Items</th><th>Status</th><th></th></tr></thead><tbody>${list.map(r=>`<tr><td><b>${esc(r.requestNo)}</b></td><td>${dateText(r.createdAt)}</td><td>${esc(r.model)} / ${esc(r.variant)}</td><td>${esc(r.customerName||'-')}</td><td>${r.items?.length||0}</td><td>${statusPill(r.status)}</td><td>${actions?`<button class="secondary" onclick="openRequest('${r.id}')">View</button>`:''}</td></tr>`).join('')}</tbody></table>`}
+function statusPill(s){return `<span class="pill ${(s||'Pending').toLowerCase()}">${esc(s||'Pending')}</span>`}
+function dateText(ts){try{const d=new Date(ts);return isNaN(d)?'-':d.toLocaleDateString('en-IN')}catch{return '-'}}
+function renderRequestTables(){const term=norm($('requestSearch')?.value);const status=$('statusFilter')?.value||'all';const filtered=requests.filter(r=>(status==='all'||r.status===status)&&(!term||[r.requestNo,r.model,r.variant,r.customerName,r.chassisNo,r.vehicleNo].some(v=>norm(v).includes(term))));if($('allRequests'))$('allRequests').innerHTML=requestTable(filtered);if($('recentRequests'))$('recentRequests').innerHTML=requestTable(requests.slice(0,7),false);renderIssueDesk()}
+$('requestSearch').addEventListener('input',renderRequestTables);$('statusFilter').addEventListener('change',renderRequestTables);
+function renderCatalog(){const term=norm($('catalogSearch')?.value);const model=$('catalogModelFilter')?.value||'all';const list=accessories.filter(a=>(model==='all'||a.model===model)&&(!term||[a.name,a.model,a.variant,a.category,a.partNumber].some(v=>norm(v).includes(term))));$('catalogTable').innerHTML=list.length?`<table><thead><tr><th>Accessory</th><th>Model</th><th>Variant</th><th>Category</th><th>Part No.</th><th>Added By</th></tr></thead><tbody>${list.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.model)}</td><td>${esc(a.variant)}</td><td>${esc(a.category||'-')}</td><td>${esc(a.partNumber||'-')}</td><td>${esc(a.createdByName||'-')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No accessories in catalogue. Add the first accessory above.</div>'}
+$('catalogSearch').addEventListener('input',renderCatalog);$('catalogModelFilter').addEventListener('change',renderCatalog);
+$('addAccessoryBtn').onclick=async()=>{try{
+ const name=$('accName').value.trim(),model=$('accModel').value.trim(),variant=$('accVariant').value.trim();if(!name||!model||!variant)throw Error('Accessory Name, Model and Variant are required.');
+ const duplicate=accessories.some(a=>norm(a.name)===norm(name)&&norm(a.model)===norm(model)&&norm(a.variant)===norm(variant));if(duplicate)throw Error('This accessory already exists for this model and variant.');
+ const {error}=await supabase.from('accessories').insert({name,model,variant,category:$('accCategory').value.trim(),part_number:$('accPart').value.trim(),notes:$('accNotes').value.trim(),active:true,created_by:currentUser.id,created_by_name:currentProfile.name||currentUser.email});if(error)throw error;
+ ['accName','accModel','accVariant','accCategory','accPart','accNotes'].forEach(id=>$(id).value='');await loadAllData();toast('Accessory added to shared catalogue.');
+ }catch(e){toast(errorText(e))}};
+function renderRequestCatalog(){if(!$('requestCatalog'))return;const model=$('reqModel').value.trim(),variant=$('reqVariant').value.trim(),term=norm($('catalogSearchReq').value);if(!model||!variant){$('requestCatalog').innerHTML='<div class="empty">Enter Vehicle Model and Variant above to view matching accessories.</div>';return}const list=accessories.filter(a=>a.active!==false&&norm(a.model)===norm(model)&&(norm(a.variant)===norm(variant)||norm(a.variant)==='all')&&(!term||norm(a.name).includes(term)||norm(a.category).includes(term)));$('requestCatalog').innerHTML=list.length?list.map(a=>`<label class="item-card"><input type="checkbox" class="acc-check" data-id="${a.id}" onchange="updateSelectedCount()"><div style="min-width:0"><div class="item-name">${esc(a.name)}</div><div class="item-sub">${esc(a.category||'General')} • ${esc(a.variant)}</div></div><input class="qty" type="number" min="1" max="99" value="1" data-qty="${a.id}" aria-label="Quantity"></label>`).join(''):'<div class="empty">No matching accessories. Add it in Accessories Master.</div>';updateSelectedCount()}
+window.updateSelectedCount=()=>{$('selectedCount').textContent=document.querySelectorAll('.acc-check:checked').length+' selected'};
+window.resetRequestForm=()=>{['reqModel','reqVariant','reqVehicleNo','reqChassis','reqCustomer','reqMobile','reqRM','reqSRM','reqRemarks','reqNote'].forEach(id=>$(id).value='');renderRequestCatalog()};
+$('saveRequestBtn').onclick=async()=>{try{
+ const model=$('reqModel').value.trim(),variant=$('reqVariant').value.trim();if(!model||!variant)throw Error('Vehicle Model and Variant are required.');
+ const chosen=[...document.querySelectorAll('.acc-check:checked')].map(ch=>{const a=accessories.find(x=>x.id===ch.dataset.id);const qty=Number(document.querySelector(`[data-qty="${ch.dataset.id}"]`)?.value||1);return a?{accessoryId:a.id,name:a.name,category:a.category||'',qty:Math.max(1,Math.min(99,qty)),issuedQty:0}:null}).filter(Boolean);if(!chosen.length)throw Error('Please select at least one accessory.');
+ const payload={model,variant,vehicle_no:$('reqVehicleNo').value.trim(),chassis_no:$('reqChassis').value.trim(),customer_name:$('reqCustomer').value.trim(),mobile:$('reqMobile').value.trim(),rm_name:$('reqRM').value.trim(),srm_name:$('reqSRM').value.trim(),remarks:$('reqRemarks').value.trim(),note:$('reqNote').value.trim(),items:chosen};
+ const {data:requestNo,error}=await supabase.rpc('create_accessory_request',{payload});if(error)throw error;
+ await loadAllData();toast(`Request saved successfully: ${requestNo}`);resetRequestForm();showPage('requests');
+ }catch(e){toast(errorText(e))}};
+window.openRequest=id=>{const r=requests.find(x=>x.id===id);if(!r)return;selectedRequest=r;$('requestDetailPanel').classList.remove('hidden');$('detailTitle').textContent=r.requestNo;$('detailSub').textContent=`${r.model} / ${r.variant} • ${dateText(r.createdAt)} • ${r.status}`;$('requestDetail').innerHTML=detailHTML(r,false);$('requestDetailPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+function detailHTML(r,issue){const items=r.items||[];return `<div class="grid2"><div><b>Customer:</b> ${esc(r.customerName||'-')}</div><div><b>Mobile:</b> ${esc(r.mobile||'-')}</div><div><b>Vehicle No:</b> ${esc(r.vehicleNo||'-')}</div><div><b>Chassis:</b> ${esc(r.chassisNo||'-')}</div><div><b>RM:</b> ${esc(r.rmName||'-')}</div><div><b>SRM:</b> ${esc(r.srmName||'-')}</div><div><b>Created By:</b> ${esc(r.createdByName||'-')}</div><div><b>Status:</b> ${statusPill(r.status)}</div></div><div class="request-items"><b>Accessories</b>${items.map((it,i)=>`<div class="request-item-row"><div><b>${esc(it.name)}</b><div class="small muted">${esc(it.category||'')}</div></div><div class="small">Requested: <b>${it.qty}</b></div><div class="small">Issued: <b>${it.issuedQty||0}</b></div></div>`).join('')}</div>${r.remarks?`<p><b>Remarks:</b> ${esc(r.remarks)}</p>`:''}${r.note?`<p><b>Note:</b> ${esc(r.note)}</p>`:''}`}
+window.closeRequestDetail=()=>{$('requestDetailPanel').classList.add('hidden');selectedRequest=null};window.printRequest=()=>{if(!selectedRequest)return;const old=document.body.innerHTML;const r=selectedRequest;document.body.innerHTML=`<div style="font-family:Arial;padding:25px"><h2>Accessories Request - ${esc(r.requestNo)}</h2>${detailHTML(r,false)}<p>Printed: ${new Date().toLocaleString('en-IN')}</p></div>`;window.print();document.body.innerHTML=old;location.reload()};
+function renderIssueDesk(){if(!$('issueRequests'))return;const term=norm($('issueSearch')?.value),filter=$('issueStatus')?.value||'notcomplete';const list=requests.filter(r=>(filter==='all'||(filter==='notcomplete'?r.status!=='Completed':r.status===filter))&&(!term||[r.requestNo,r.model,r.variant,r.chassisNo,r.customerName].some(v=>norm(v).includes(term))));$('issueRequests').innerHTML=list.length?`<table><thead><tr><th>Request No.</th><th>Vehicle</th><th>Chassis No.</th><th>Requested Items</th><th>Status</th><th>Action</th></tr></thead><tbody>${list.map(r=>`<tr><td><b>${esc(r.requestNo)}</b><div class="small muted">${dateText(r.createdAt)}</div></td><td>${esc(r.model)} / ${esc(r.variant)}</td><td>${esc(r.chassisNo||'-')}</td><td>${r.items?.length||0}</td><td>${statusPill(r.status)}</td><td><button onclick="openIssue('${r.id}')">Issue Items</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No requests in this filter.</div>'}
+$('issueSearch').addEventListener('input',renderIssueDesk);$('issueStatus').addEventListener('change',renderIssueDesk);
+window.closeIssueDetail=()=>{$('issueDetailPanel').classList.add('hidden');selectedRequest=null};
+window.openIssue=id=>{if(!isDepartment()){toast('Department access required.');return}const r=requests.find(x=>x.id===id);if(!r)return;selectedRequest=r;$('issueDetailTitle').textContent=`Issue: ${r.requestNo}`;$('issueDetailSub').textContent=`${r.model} / ${r.variant} • ${r.status}`;$('issueDetailPanel').classList.remove('hidden');$('issueDetail').innerHTML=`${detailHTML(r,true)}<div class="panel" style="padding:12px;margin-top:12px"><h2>Issue Quantities</h2><div class="small muted">Enter total quantity issued so far for each item (not additional quantity).</div>${r.items.map((it,i)=>`<div class="request-item-row"><div><b>${esc(it.name)}</b><div class="small muted">Requested: ${it.qty} • Already issued: ${it.issuedQty||0}</div></div><div class="small">Remaining: ${Math.max(0,it.qty-(it.issuedQty||0))}</div><div><input class="issue-input" type="number" min="0" max="${it.qty}" value="${it.issuedQty||0}" id="issueQty${i}"></div></div>`).join('')}<div class="right" style="margin-top:13px"><button id="saveIssueBtn" onclick="saveIssue('${r.id}')">Save Issue Update</button></div></div>`;$('issueDetailPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+window.saveIssue=async id=>{try{if(!isDepartment())throw Error('Department access required.');const r=requests.find(x=>x.id===id);if(!r)throw Error('Request not found.');const items=r.items.map((it,i)=>{const n=Number($(`issueQty${i}`).value);if(!Number.isInteger(n)||n<0||n>it.qty)throw Error(`Invalid issue quantity for ${it.name}.`);return {...it,issuedQty:n}});const total=items.reduce((s,x)=>s+x.qty,0),issued=items.reduce((s,x)=>s+(x.issuedQty||0),0);const status=issued===0?'Pending':issued>=total?'Completed':'Partial';const {error}=await supabase.from('accessory_requests').update({items,status,issued_by:currentUser.id,issued_by_name:currentProfile.name||currentUser.email,issued_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadAllData();toast('Issue quantities saved.');$('issueDetailPanel').classList.add('hidden');selectedRequest=null;}catch(e){toast(errorText(e))}};
+</script>
+</body>
+</html>
