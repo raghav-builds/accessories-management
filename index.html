@@ -130,6 +130,12 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
      <div class="field"><label>Role *</label><select id="newUserRole"><option value="RM">RM</option><option value="SRM">SRM</option><option value="SM">SM</option><option value="accessories_manager">Accessories Manager</option><option value="accessories_general_manager">Accessories General Manager</option><option value="CA">CA</option><option value="MD">MD</option><option value="admin">Admin</option></select></div>
      <div class="field"><label>Reporting To (RM → SRM / SRM → SM)</label><select id="newUserManager"><option value="">Select after choosing role</option></select></div>
     </div><div class="right"><button id="createUserBtn">＋ Create User</button></div><p class="small muted">User ID is the employee's login email. Users cannot self-register.</p></div>
+    <div class="panel" id="bulkUserPanel"><h2>Bulk User Creation (Excel)</h2>
+     <p class="small muted">Excel columns: Full Name, Email, Role, Manager Email. RM must report to an SRM and SRM must report to an SM. If you are importing managers and their team together, the system processes SM → SRM → RM.</p>
+     <div class="toolbar"><input id="bulkUserExcel" type="file" accept=".xlsx,.xls,.csv"><button class="secondary" id="bulkUserTemplateBtn">Download Excel Template</button><button id="bulkUserImportBtn">Import & Create Users</button></div>
+     <p class="small muted">Each new user receives a unique temporary password and a password-setup link. The link and temporary password are shown only in the result list and downloadable CSV. Share them securely with the respective employee.</p>
+     <div id="bulkUserProgress" class="small muted"></div><div id="bulkUserResults"></div>
+    </div>
     <div class="panel"><h2>Existing Users & Reporting Hierarchy</h2><div id="userList"></div></div>
     <div class="panel"><h2>Role-wide Permissions</h2><p class="small muted">Permissions apply to every user assigned to that role. Admin controls Read, Write and Edit.</p><div id="rolePermissionList"></div></div>
     <div class="panel"><h2>Discount Approval Matrix</h2><p class="small muted">Existing approval thresholds are retained.</p><div id="matrixList"></div></div>
@@ -380,6 +386,42 @@ window.toggleUserStatus=async(userId,isActive)=>{
  }catch(e){toast(errorText(e));}
 };
 async function refreshManagerOptions(){const r=$('newUserRole').value;const needed=r==='RM'?'SRM':r==='SRM'?'SM':null;const sel=$('newUserManager');if(!needed){sel.innerHTML='<option value="">Not applicable</option>';return;}const {data,error}=await supabase.from('profiles').select('id,full_name,email').eq('role',needed).order('full_name');sel.innerHTML='<option value="">Select '+needed+'</option>'+(data||[]).map(x=>`<option value="${x.id}">${esc(x.full_name||x.email)}</option>`).join('');if(error)toast(errorText(error));}
+
+// Bulk user creation from Excel. Uses the admin-bulk-create-users Supabase Edge Function.
+$('bulkUserTemplateBtn').onclick=()=>{
+ const rows=[
+  {'Full Name':'Amit Kumar','Email':'amit@company.com','Role':'SM','Manager Email':''},
+  {'Full Name':'Neha Singh','Email':'neha@company.com','Role':'SRM','Manager Email':'amit@company.com'},
+  {'Full Name':'Rohit Verma','Email':'rohit@company.com','Role':'RM','Manager Email':'neha@company.com'}
+ ];
+ const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Users');XLSX.writeFile(wb,'Bulk_User_Import_Template.xlsx');
+};
+$('bulkUserImportBtn').onclick=async()=>{
+ const btn=$('bulkUserImportBtn');const resultBox=$('bulkUserResults');
+ try{
+  if(role().toLowerCase()!=='admin')throw Error('Only Admin can bulk create users.');
+  const file=$('bulkUserExcel').files?.[0];if(!file)throw Error('Please select an Excel or CSV file.');
+  btn.disabled=true;$('bulkUserProgress').textContent='Reading Excel file…';resultBox.innerHTML='';
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const sheet=wb.Sheets[wb.SheetNames[0]];const raw=XLSX.utils.sheet_to_json(sheet,{defval:''});
+  if(!raw.length)throw Error('Excel sheet is empty.');
+  const normHeader=x=>String(x??'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  const rows=raw.map((r,i)=>{const find=(...names)=>{const keys=Object.keys(r);for(const n of names){const k=keys.find(x=>normHeader(x)===normHeader(n));if(k!==undefined)return r[k]}return ''};return {row_number:i+2,full_name:String(find('Full Name','Name')).trim(),email:String(find('Email','User ID','User ID / Email')).trim().toLowerCase(),role:String(find('Role')).trim(),manager_email:String(find('Manager Email','Reporting To Email')).trim().toLowerCase()};}).filter(x=>x.full_name||x.email||x.role);
+  if(!rows.length)throw Error('No user rows found.');
+  const allowed=['RM','SRM','SM','accessories_manager','accessories_general_manager','CA','MD','admin'];
+  const seen=new Set();for(const r of rows){if(!r.full_name||!r.email||!r.role)throw Error(`Row ${r.row_number}: Full Name, Email and Role are required.`);if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))throw Error(`Row ${r.row_number}: Invalid email ${r.email}.`);if(!allowed.includes(r.role))throw Error(`Row ${r.row_number}: Invalid Role ${r.role}. Use RM, SRM, SM, accessories_manager, accessories_general_manager, CA, MD or admin.`);if(seen.has(r.email))throw Error(`Duplicate email in Excel: ${r.email}.`);seen.add(r.email);if((r.role==='RM'||r.role==='SRM')&&!r.manager_email)throw Error(`Row ${r.row_number}: Manager Email is required for ${r.role}.`);if(!['RM','SRM'].includes(r.role)&&r.manager_email)throw Error(`Row ${r.row_number}: Manager Email should be blank for ${r.role}.`);}
+  $('bulkUserProgress').textContent=`Sending ${rows.length} user(s) to Supabase…`;
+  const {data:{session}}=await supabase.auth.getSession();if(!session)throw Error('Your admin session has expired. Please log in again.');
+  const {data,error}=await supabase.functions.invoke('admin-bulk-create-users',{body:{users:rows.map(({row_number,...r})=>r)}});
+  if(error)throw error;if(data?.error)throw Error(data.error);
+  const results=data?.results||[];window.bulkUserCreationResults=results;
+  resultBox.innerHTML=`<div class="notice ${results.some(x=>!x.success)?'warn':'success'}">${esc(data.message||'Bulk user import completed.')}</div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Temporary Password</th><th>Password Setup Link</th></tr></thead><tbody>${results.map(x=>`<tr><td>${esc(x.full_name||'')}</td><td>${esc(x.email||'')}</td><td>${esc(x.role||'')}</td><td>${x.success?'Created':esc(x.error||'Failed')}</td><td>${x.success?`<code>${esc(x.temporary_password||'')}</code>`:'-'}</td><td>${x.success&&x.password_setup_link?`<a href="${esc(x.password_setup_link)}" target="_blank" rel="noopener">Open setup link</a>`:'-'}</td></tr>`).join('')}</tbody></table></div><div class="right" style="margin-top:10px"><button class="secondary" id="downloadBulkResultsBtn">Download Results CSV</button></div>`;
+  $('downloadBulkResultsBtn').onclick=()=>{const csvRows=results.map(x=>({'Full Name':x.full_name||'','Email':x.email||'','Role':x.role||'','Status':x.success?'Created':(x.error||'Failed'),'Temporary Password':x.temporary_password||'','Password Setup Link':x.password_setup_link||''}));const ws=XLSX.utils.json_to_sheet(csvRows);const out=XLSX.utils.book_new();XLSX.utils.book_append_sheet(out,ws,'User Results');XLSX.writeFile(out,'Bulk_User_Creation_Results.xlsx');};
+  $('bulkUserProgress').textContent=`Finished: ${results.filter(x=>x.success).length} created, ${results.filter(x=>!x.success).length} failed.`;
+  await renderUsers();
+ }catch(e){$('bulkUserProgress').textContent='';toast(errorText(e));}
+ finally{btn.disabled=false;}
+};
+
 $('newUserRole').addEventListener('change',refreshManagerOptions);
 $('createUserBtn').onclick=async()=>{try{if(role().toLowerCase()!=='admin')throw Error('Admin only.');const payload={full_name:$('newUserName').value.trim(),email:$('newUserEmail').value.trim(),password:$('newUserPassword').value,role:$('newUserRole').value,manager_id:$('newUserManager').value||null};if(!payload.full_name||!payload.email||!payload.password)throw Error('Name, User ID/email and password are required.');if(payload.password.length<8)throw Error('Password must be at least 8 characters.');if(payload.role==='RM'&&!payload.manager_id)throw Error('Select the reporting SRM for this RM.');if(payload.role==='SRM'&&!payload.manager_id)throw Error('Select the reporting SM for this SRM.');const {data:{session}}=await supabase.auth.getSession();const resp=await fetch(`${SUPABASE_URL}/functions/v1/admin-create-user`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify(payload)});const out=await resp.json();if(!resp.ok)throw Error(out.error||'User creation failed.');['newUserName','newUserEmail','newUserPassword'].forEach(id=>$(id).value='');$('newUserRole').value='RM';await refreshManagerOptions();await renderUsers();toast('User created successfully.');}catch(e){toast(errorText(e));}};
 window.saveReportingUser=async id=>{try{const newRole=$(`role_${id}`).value,managerId=$(`manager_${id}`).value||null;if(newRole==='RM'&&!managerId)throw Error('RM must be assigned to an SRM.');if(newRole==='SRM'&&!managerId)throw Error('SRM must be assigned to an SM.');if(!['RM','SRM'].includes(newRole)&&managerId)throw Error('Only RM and SRM have reporting managers.');const {error}=await supabase.rpc('admin_assign_reporting_profile',{p_user_id:id,p_role:newRole,p_manager_id:managerId,p_group_id:null});if(error)throw error;await renderUsers();toast('Role and reporting hierarchy updated.');}catch(e){toast(errorText(e));}};
