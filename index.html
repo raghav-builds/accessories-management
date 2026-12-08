@@ -30,9 +30,9 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
   <div id="loginFields">
    <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="name@company.com" autocomplete="username"></div>
    <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password"></div>
-   <div class="auth-actions"><button id="loginBtn">Login</button><button class="secondary" id="showSignup">Create account</button></div>
+   <div class="auth-actions"><button id="loginBtn">Login</button></div>
   </div>
-  <div id="signupFields" class="hidden">
+  <div id="signupFields" class="hidden" style="display:none!important">
    <div class="field"><label>Full Name</label><input id="signupName" placeholder="Your name"></div>
    <div class="field"><label>Email</label><input id="signupEmail" type="email" placeholder="name@company.com"></div>
    <div class="field"><label>Password (minimum 6 characters)</label><input id="signupPassword" type="password" minlength="6"></div>
@@ -70,8 +70,9 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
       <div class="field"><label>Chassis Number</label><input id="reqChassis" placeholder="Chassis number"></div>
       <div class="field"><label>Customer Name</label><input id="reqCustomer" placeholder="Customer name"></div>
       <div class="field"><label>Customer Mobile</label><input id="reqMobile" inputmode="numeric" maxlength="10" placeholder="10 digit mobile"></div>
-      <div class="field"><label>RM Name</label><input id="reqRM" placeholder="RM name"></div>
-      <div class="field"><label>SRM Name</label><input id="reqSRM" placeholder="SRM name"></div>
+      <div class="field"><label>RM Name</label><input id="reqRM" placeholder="Auto assigned" readonly></div>
+      <div class="field"><label>SRM Name</label><input id="reqSRM" placeholder="Auto assigned" readonly></div>
+      <div class="field"><label>SM Name</label><input id="reqSM" placeholder="Auto assigned" readonly></div>
       <div class="field"><label>Remarks</label><input id="reqRemarks" placeholder="Optional remarks"></div>
      </div>
     </div>
@@ -120,7 +121,19 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
     <div class="panel hidden" id="issueDetailPanel"><div class="pagehead"><div><h2 id="issueDetailTitle">Issue Details</h2><div class="small muted" id="issueDetailSub"></div></div><button class="secondary" onclick="closeIssueDetail()">Close</button></div><div id="issueDetail"></div></div>
    </section>
    <section id="approvals" class="section"><div class="pagehead"><div><h1>Discount Approval Desk</h1><div class="muted small">Only the assigned approval authority can approve or reject a request.</div></div></div><div class="panel"><div id="approvalList"></div></div></section>
-   <section id="users" class="section"><div class="pagehead"><div><h1>Team & User Management</h1><div class="muted small">Create groups, assign RM → SRM → SM reporting hierarchy and activate new accounts.</div></div></div><div class="panel"><h2>Create Group / Subgroup</h2><div class="grid3"><div class="field"><label>Group Name</label><input id="newGroupName" placeholder="e.g. Gorakhpur Sales"></div><div class="field"><label>Subgroup Name</label><input id="newSubgroupName" placeholder="e.g. Team A"></div><div class="field" style="justify-content:end"><button id="createGroupBtn">＋ Create Group</button></div></div><div id="groupList"></div></div><div class="panel"><h2>Registered Users – Assign Role & Reporting Manager</h2><div id="userList"></div></div><div class="panel"><h2>Discount Approval Matrix</h2><p class="small muted">Default levels: 0–2% Accessories Manager, above 2–5% GM Accessories, above 5–8% MD, above 8% CA. Admin can edit rows directly in Supabase table accessory_discount_matrix.</p><div id="matrixList"></div></div></section>
+   <section id="users" class="section">
+    <div class="pagehead"><div><h1>User & Role Management</h1><div class="muted small">Admin creates users, assigns one of 8 roles and configures reporting hierarchy and role-wide permissions.</div></div></div>
+    <div class="panel"><h2>Create User (Admin Only)</h2><div class="grid3">
+     <div class="field"><label>Full Name *</label><input id="newUserName" placeholder="Employee name"></div>
+     <div class="field"><label>User ID / Email *</label><input id="newUserEmail" type="email" placeholder="employee@company.com"></div>
+     <div class="field"><label>Password *</label><input id="newUserPassword" type="password" minlength="8" placeholder="Minimum 8 characters"></div>
+     <div class="field"><label>Role *</label><select id="newUserRole"><option value="RM">RM</option><option value="SRM">SRM</option><option value="SM">SM</option><option value="accessories_manager">Accessories Manager</option><option value="accessories_general_manager">Accessories General Manager</option><option value="CA">CA</option><option value="MD">MD</option><option value="admin">Admin</option></select></div>
+     <div class="field"><label>Reporting To (RM → SRM / SRM → SM)</label><select id="newUserManager"><option value="">Select after choosing role</option></select></div>
+    </div><div class="right"><button id="createUserBtn">＋ Create User</button></div><p class="small muted">User ID is the employee's login email. Users cannot self-register.</p></div>
+    <div class="panel"><h2>Existing Users & Reporting Hierarchy</h2><div id="userList"></div></div>
+    <div class="panel"><h2>Role-wide Permissions</h2><p class="small muted">Permissions apply to every user assigned to that role. Admin controls Read, Write and Edit.</p><div id="rolePermissionList"></div></div>
+    <div class="panel"><h2>Discount Approval Matrix</h2><p class="small muted">Existing approval thresholds are retained.</p><div id="matrixList"></div></div>
+   </section>
   </main>
  </div></div>
 </div>
@@ -147,7 +160,7 @@ function isDepartment(){return ['admin','department'].includes(role().toLowerCas
 function canApprove(){return ['admin','accessories_manager','gm_accessories','md','ca'].includes(role().toLowerCase())}
 function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function setAuthMode(signup){$('loginFields').classList.toggle('hidden',signup);$('signupFields').classList.toggle('hidden',!signup);$('authMessage').classList.add('hidden')}
-$('showSignup').onclick=()=>setAuthMode(true);$('showLogin').onclick=()=>setAuthMode(false);
+if($('showSignup'))$('showSignup').onclick=()=>setAuthMode(true);if($('showLogin'))$('showLogin').onclick=()=>setAuthMode(false);
 function errorText(e){
  const m=e?.message||String(e||'Something went wrong.');
  if(/Invalid login credentials/i.test(m))return 'Email or password is incorrect.';
@@ -164,13 +177,26 @@ async function loadProfile(user){
   const {data:created,error:insertError}=await supabase.from('profiles').insert({id:user.id,full_name:user.user_metadata?.full_name||user.email?.split('@')[0]||'User',email:user.email,role:'pending'}).select().single();
   if(insertError)throw insertError; data=created;
  }
- return {id:data.id,name:data.full_name||user.email, email:data.email||user.email, role:data.role||'pending', managerId:data.manager_id||null, groupId:data.group_id||null};
+ return {id:data.id,name:data.full_name||user.email, email:data.email||user.email, role:data.role||'pending', managerId:data.manager_id||null, groupId:data.group_id||null, permissions:data.permissions||null};
+}
+async function loadMyReportingChain(){
+ const rr=String(role()).toUpperCase();let rm=null,srm=null,sm=null;
+ if(rr==='RM'){rm=currentProfile; if(currentProfile.managerId){const q=await supabase.from('profiles').select('id,full_name,role,manager_id').eq('id',currentProfile.managerId).maybeSingle();srm=q.data||null;} if(srm?.manager_id){const q=await supabase.from('profiles').select('id,full_name,role,manager_id').eq('id',srm.manager_id).maybeSingle();sm=q.data||null;}}
+ else if(rr==='SRM'){srm=currentProfile; if(currentProfile.managerId){const q=await supabase.from('profiles').select('id,full_name,role,manager_id').eq('id',currentProfile.managerId).maybeSingle();sm=q.data||null;}}
+ else if(rr==='SM'){sm=currentProfile;}
+ else if(rr==='ADMIN'){rm=null;srm=null;sm=null;}
+ window.myHierarchy={rm,srm,sm};
+ ['reqRM','reqSRM','reqSM'].forEach(id=>{if($(id)){if(rr==='ADMIN')$(id).removeAttribute('readonly');else $(id).setAttribute('readonly','readonly');}});
+ if($('reqRM'))$('reqRM').value=rm?.full_name||'';
+ if($('reqSRM'))$('reqSRM').value=srm?.full_name||'';
+ if($('reqSM'))$('reqSM').value=sm?.full_name||'';
 }
 async function enterApp(user){
  currentUser=user;
  if(!user){currentProfile=null;$('authView').classList.remove('hidden');$('appView').classList.add('hidden');if(realtimeChannel){await supabase.removeChannel(realtimeChannel);realtimeChannel=null;}return;}
  try{
   currentProfile=await loadProfile(user);
+  await loadMyReportingChain();
   $('authView').classList.add('hidden');$('appView').classList.remove('hidden');
   $('userMeta').textContent=`${currentProfile.name||user.email} • ${role().toUpperCase()}`;
   const rr=role().toUpperCase();
@@ -231,7 +257,7 @@ window.showPage=page=>{
  if(page==='approvals'&&!canApprove()){toast('Approval authority access required.');return}
  if(page==='users'&&role().toLowerCase()!=='admin'){toast('Admin access required.');return}
  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- if(page==='newRequest')renderRequestCatalog();if(page==='requests')renderRequestTables();if(page==='reports')renderReports();if(page==='department')renderIssueDesk();if(page==='approvals')renderApprovals();if(page==='users')renderUsers();
+ if(page==='newRequest')renderRequestCatalog();if(page==='requests')renderRequestTables();if(page==='reports')renderReports();if(page==='department')renderIssueDesk();if(page==='approvals')renderApprovals();if(page==='users'){renderUsers();refreshManagerOptions();}
 };
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function fillModelOptions(){const models=[...new Set(accessories.map(a=>a.model).filter(Boolean))].sort();$('modelOptions').innerHTML=models.map(x=>`<option value="${esc(x)}">`).join('');$('catalogModelFilter').innerHTML='<option value="all">All Models</option>'+models.map(x=>`<option>${esc(x)}</option>`).join('');updateVariantOptions()}
@@ -275,11 +301,11 @@ function renderRequestCatalog(){
  updateSelectedCount();updatePricePreview();
 }
 window.updateSelectedCount=()=>{$('selectedCount').textContent=document.querySelectorAll('.acc-check:checked').length+' selected'};
-window.resetRequestForm=()=>{['reqModel','reqVariant','reqVehicleNo','reqChassis','reqCustomer','reqMobile','reqRM','reqSRM','reqRemarks','reqNote'].forEach(id=>$(id).value='');$('discountType').value='none';$('discountInput').value='0';renderRequestCatalog();updatePricePreview()};
+window.resetRequestForm=()=>{['reqModel','reqVariant','reqVehicleNo','reqChassis','reqCustomer','reqMobile','reqRemarks','reqNote'].forEach(id=>$(id).value='');loadMyReportingChain();$('discountType').value='none';$('discountInput').value='0';renderRequestCatalog();updatePricePreview()};
 $('saveRequestBtn').onclick=async()=>{try{if(!['RM','SRM','ADMIN'].includes(role().toUpperCase()))throw Error('Only RM and SRM can create requests.');
  const model=$('reqModel').value.trim(),variant=$('reqVariant').value.trim();if(!model||!variant)throw Error('Vehicle Model and Variant are required.');
  const chosen=[...document.querySelectorAll('.acc-check:checked')].map(ch=>{const a=accessories.find(x=>x.id===ch.dataset.id);const qty=Number(document.querySelector(`[data-qty="${ch.dataset.id}"]`)?.value||1);return a?{accessoryId:a.id,name:a.name,category:a.category||'',qty:Math.max(1,Math.min(99,qty)),issuedQty:0,unitPrice:Number(a.price||0),lineTotal:Number(a.price||0)*Math.max(1,Math.min(99,qty))}:null}).filter(Boolean);if(!chosen.length)throw Error('Please select at least one accessory.');
- const payload={model,variant,vehicle_no:$('reqVehicleNo').value.trim(),chassis_no:$('reqChassis').value.trim(),customer_name:$('reqCustomer').value.trim(),mobile:$('reqMobile').value.trim(),rm_name:$('reqRM').value.trim(),srm_name:$('reqSRM').value.trim(),remarks:$('reqRemarks').value.trim(),note:$('reqNote').value.trim(),items:chosen,discount_type:$('discountType').value,discount_input:Number($('discountInput').value||0)};
+ const payload={model,variant,vehicle_no:$('reqVehicleNo').value.trim(),chassis_no:$('reqChassis').value.trim(),customer_name:$('reqCustomer').value.trim(),mobile:$('reqMobile').value.trim(),rm_name:$('reqRM').value.trim(),srm_name:$('reqSRM').value.trim(),sm_name:$('reqSM').value.trim(),rm_id:window.myHierarchy?.rm?.id||null,srm_id:window.myHierarchy?.srm?.id||null,sm_id:window.myHierarchy?.sm?.id||null,remarks:$('reqRemarks').value.trim(),note:$('reqNote').value.trim(),items:chosen,discount_type:$('discountType').value,discount_input:Number($('discountInput').value||0)};
  const {data:requestNo,error}=await supabase.rpc('create_accessory_request',{payload});if(error)throw error;
  await loadAllData();toast(`Request saved successfully: ${requestNo}`);resetRequestForm();showPage('requests');
  }catch(e){toast(errorText(e))}};
@@ -321,10 +347,23 @@ $('importExcelBtn').onclick=async()=>{try{
  }catch(e){toast(errorText(e))}};
 async function renderApprovals(){const box=$('approvalList');if(!box)return;const list=requests.filter(r=>r.approvalStatus==='pending'&&(role().toLowerCase()==='admin'||r.approvalRole===role()));box.innerHTML=list.length?list.map(r=>`<div class="approval-card"><b>${esc(r.requestNo)}</b> • ${esc(r.model)} / ${esc(r.variant)}<p class="small">Customer: ${esc(r.customerName||'-')} | Discount: ${money(r.discountAmount)} (${Number(r.effectiveDiscountPct||0).toFixed(2)}%) | Net: ${money(r.netTotal)}</p><p class="small">Awaiting: ${esc(r.approvalRole||'')}</p><input id="approvalNote_${r.id}" class="inline-input" placeholder="Approval remarks (optional)"><div class="right" style="margin-top:9px"><button class="danger" onclick="decideApproval('${r.id}','rejected')">Reject</button><button onclick="decideApproval('${r.id}','approved')">Approve</button><button class="secondary" onclick="openRequest('${r.id}')">View</button></div></div>`).join(''):'<div class="empty">No discount approvals are pending for your role.</div>'}
 window.decideApproval=async(id,decision)=>{try{const remarks=$(`approvalNote_${id}`)?.value||null;const {error}=await supabase.rpc('decide_accessory_discount',{p_request_id:id,p_decision:decision,p_remarks:remarks});if(error)throw error;await loadAllData();renderApprovals();toast(`Discount ${decision}.`)}catch(e){toast(errorText(e))}};
-let cachedProfiles=[];let cachedGroups=[];
-async function renderUsers(){const box=$('userList');if(!box||role().toLowerCase()!=='admin')return;const [{data,error},{data:groups,gerror}]=await Promise.all([supabase.from('profiles').select('id,full_name,email,role,manager_id,group_id').order('full_name'),supabase.from('accessory_groups').select('*').eq('active',true).order('group_name')]);if(error){box.innerHTML=`<div class="notice warn">${esc(errorText(error))}</div>`;return}if(gerror){box.innerHTML=`<div class="notice warn">Run the latest reporting hierarchy SQL first: ${esc(errorText(gerror))}</div>`;return}cachedProfiles=data||[];cachedGroups=groups||[];const roles=['pending','RM','SRM','SM','admin','department','accessories_manager','gm_accessories','md','ca'];const options=(arr,val)=>arr.map(x=>`<option value="${x.id}" ${val===x.id?'selected':''}>${esc(x.full_name||x.email||x.id)}</option>`).join('');box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Group / Subgroup</th><th>Reporting To</th><th>Save</th></tr></thead><tbody>${cachedProfiles.map(u=>{const managers=cachedProfiles.filter(m=>m.id!==u.id&&['SRM','SM'].includes(String(m.role||'').toUpperCase()));return `<tr><td>${esc(u.full_name||'-')}</td><td>${esc(u.email||'-')}</td><td><select id="role_${u.id}">${roles.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${r}</option>`).join('')}</select></td><td><select id="group_${u.id}"><option value="">No group</option>${cachedGroups.map(g=>`<option value="${g.id}" ${u.group_id===g.id?'selected':''}>${esc(g.group_name)}${g.subgroup_name?' / '+esc(g.subgroup_name):''}</option>`).join('')}</select></td><td><select id="manager_${u.id}"><option value="">No manager</option>${options(managers,u.manager_id)}</select></td><td><button onclick="saveReportingUser('${u.id}')">Save</button></td></tr>`}).join('')}</tbody></table></div>`;$('groupList').innerHTML=cachedGroups.length?`<div class="small muted">${cachedGroups.map(g=>`${esc(g.group_name)}${g.subgroup_name?' / '+esc(g.subgroup_name):''}`).join(' • ')}</div>`:'<div class="small muted">No groups created yet.</div>';const {data:m}=await supabase.from('accessory_discount_matrix').select('*').order('approval_level');$('matrixList').innerHTML=(m||[]).map(x=>`<div class="small">Level ${x.approval_level}: ${x.min_discount_pct}% – ${x.max_discount_pct}% → <b>${esc(x.approver_role)}</b> ${x.active?'(Active)':'(Inactive)'}</div>`).join('')||'No approval matrix rows found.'}
-$('createGroupBtn').onclick=async()=>{try{if(role().toLowerCase()!=='admin')throw Error('Admin only.');const group_name=$('newGroupName').value.trim(),subgroup_name=$('newSubgroupName').value.trim();if(!group_name)throw Error('Enter a group name.');const {error}=await supabase.from('accessory_groups').insert({group_name,subgroup_name:subgroup_name||null,active:true,created_by:currentUser.id});if(error)throw error;$('newGroupName').value='';$('newSubgroupName').value='';await renderUsers();toast('Group created.')}catch(e){toast(errorText(e))}};
-window.saveReportingUser=async id=>{try{const p=cachedProfiles.find(x=>x.id===id);const newRole=$(`role_${id}`).value;const managerId=$(`manager_${id}`).value||null;const groupId=$(`group_${id}`).value||null;if(newRole==='RM'&&managerId&&!cachedProfiles.some(x=>x.id===managerId&&x.role==='SRM'))throw Error('RM must report to an SRM. Set the manager role to SRM first.');if(newRole==='SRM'&&managerId&&!cachedProfiles.some(x=>x.id===managerId&&x.role==='SM'))throw Error('SRM must report to an SM. Set the manager role to SM first.');if(!['RM','SRM'].includes(newRole)&&managerId)throw Error('Only RM and SRM can be assigned a reporting manager.');const {error}=await supabase.rpc('admin_assign_reporting_profile',{p_user_id:id,p_role:newRole,p_manager_id:managerId,p_group_id:groupId});if(error)throw error;await renderUsers();toast('Role and reporting hierarchy updated.')}catch(e){toast(errorText(e))}};
+let cachedProfiles=[];
+const APP_ROLES=[['RM','RM'],['SRM','SRM'],['SM','SM'],['accessories_manager','Accessories Manager'],['accessories_general_manager','Accessories General Manager'],['CA','CA'],['MD','MD'],['admin','Admin']];
+async function renderUsers(){
+ const box=$('userList');if(!box||role().toLowerCase()!=='admin')return;
+ const {data,error}=await supabase.from('profiles').select('id,full_name,email,role,manager_id').order('full_name');
+ if(error){box.innerHTML=`<div class="notice warn">${esc(errorText(error))}</div>`;return;}cachedProfiles=data||[];
+ const options=(arr,val)=>arr.map(x=>`<option value="${x.id}" ${val===x.id?'selected':''}>${esc(x.full_name||x.email||x.id)} (${esc(x.role)})</option>`).join('');
+ box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Name</th><th>User ID</th><th>Role</th><th>Reporting To</th><th>Save</th></tr></thead><tbody>${cachedProfiles.map(u=>{const parentRole=String(u.role).toUpperCase()==='RM'?'SRM':String(u.role).toUpperCase()==='SRM'?'SM':null;const parents=cachedProfiles.filter(m=>m.id!==u.id&&String(m.role).toUpperCase()===parentRole);return `<tr><td>${esc(u.full_name||'-')}</td><td>${esc(u.email||'-')}</td><td><select id="role_${u.id}">${APP_ROLES.map(([v,l])=>`<option value="${v}" ${u.role===v?'selected':''}>${l}</option>`).join('')}</select></td><td><select id="manager_${u.id}"><option value="">${parentRole?'Select '+parentRole:'Not applicable'}</option>${options(parents,u.manager_id)}</select></td><td><button onclick="saveReportingUser('${u.id}')">Save</button></td></tr>`}).join('')}</tbody></table></div>`;
+ const {data:m,error:me}=await supabase.from('accessory_discount_matrix').select('*').order('approval_level');$('matrixList').innerHTML=me?`<div class="small muted">${esc(errorText(me))}</div>`:(m||[]).map(x=>`<div class="small">Level ${x.approval_level}: ${x.min_discount_pct}% – ${x.max_discount_pct}% → <b>${esc(x.approver_role)}</b> ${x.active?'(Active)':'(Inactive)'}</div>`).join('')||'No approval matrix rows found.';
+ await renderRolePermissions();
+}
+async function refreshManagerOptions(){const r=$('newUserRole').value;const needed=r==='RM'?'SRM':r==='SRM'?'SM':null;const sel=$('newUserManager');if(!needed){sel.innerHTML='<option value="">Not applicable</option>';return;}const {data,error}=await supabase.from('profiles').select('id,full_name,email').eq('role',needed).order('full_name');sel.innerHTML='<option value="">Select '+needed+'</option>'+(data||[]).map(x=>`<option value="${x.id}">${esc(x.full_name||x.email)}</option>`).join('');if(error)toast(errorText(error));}
+$('newUserRole').addEventListener('change',refreshManagerOptions);
+$('createUserBtn').onclick=async()=>{try{if(role().toLowerCase()!=='admin')throw Error('Admin only.');const payload={full_name:$('newUserName').value.trim(),email:$('newUserEmail').value.trim(),password:$('newUserPassword').value,role:$('newUserRole').value,manager_id:$('newUserManager').value||null};if(!payload.full_name||!payload.email||!payload.password)throw Error('Name, User ID/email and password are required.');if(payload.password.length<8)throw Error('Password must be at least 8 characters.');if(payload.role==='RM'&&!payload.manager_id)throw Error('Select the reporting SRM for this RM.');if(payload.role==='SRM'&&!payload.manager_id)throw Error('Select the reporting SM for this SRM.');const {data:{session}}=await supabase.auth.getSession();const resp=await fetch(`${SUPABASE_URL}/functions/v1/admin-create-user`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify(payload)});const out=await resp.json();if(!resp.ok)throw Error(out.error||'User creation failed.');['newUserName','newUserEmail','newUserPassword'].forEach(id=>$(id).value='');$('newUserRole').value='RM';await refreshManagerOptions();await renderUsers();toast('User created successfully.');}catch(e){toast(errorText(e));}};
+window.saveReportingUser=async id=>{try{const newRole=$(`role_${id}`).value,managerId=$(`manager_${id}`).value||null;if(newRole==='RM'&&!managerId)throw Error('RM must be assigned to an SRM.');if(newRole==='SRM'&&!managerId)throw Error('SRM must be assigned to an SM.');if(!['RM','SRM'].includes(newRole)&&managerId)throw Error('Only RM and SRM have reporting managers.');const {error}=await supabase.rpc('admin_assign_reporting_profile',{p_user_id:id,p_role:newRole,p_manager_id:managerId,p_group_id:null});if(error)throw error;await renderUsers();toast('Role and reporting hierarchy updated.');}catch(e){toast(errorText(e));}};
+async function renderRolePermissions(){const host=$('rolePermissionList');if(!host)return;const {data,error}=await supabase.from('role_permissions').select('*').order('role');if(error){host.innerHTML=`<div class="notice warn">Permission table not ready: ${esc(errorText(error))}</div>`;return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Role</th><th>Read</th><th>Write</th><th>Edit</th><th>Save</th></tr></thead><tbody>${(data||[]).map(x=>`<tr><td><b>${esc(x.role_label||x.role)}</b></td><td><input type="checkbox" id="pr_${x.role}_read" ${x.can_read?'checked':''}></td><td><input type="checkbox" id="pr_${x.role}_write" ${x.can_write?'checked':''}></td><td><input type="checkbox" id="pr_${x.role}_edit" ${x.can_edit?'checked':''}></td><td><button onclick="saveRolePermission('${x.role}')">Save</button></td></tr>`).join('')}</tbody></table></div>`;}
+window.saveRolePermission=async r=>{try{const row={role:r,can_read:$(`pr_${r}_read`).checked,can_write:$(`pr_${r}_write`).checked,can_edit:$(`pr_${r}_edit`).checked,updated_at:new Date().toISOString()};const {error}=await supabase.from('role_permissions').upsert(row,{onConflict:'role'});if(error)throw error;toast('Role-wide permissions saved.');}catch(e){toast(errorText(e));}};
 
 
 </script>
