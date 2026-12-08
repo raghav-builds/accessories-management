@@ -77,12 +77,30 @@ Deno.serve(async (req) => {
       .eq("id", authData.user.id)
       .single();
 
-    if (
-      profileError ||
-      String(adminProfile?.role ?? "").toLowerCase() !== "admin"
-    ) {
-      return response({ error: "Only Admin can create users" }, 403);
-    }
+    console.log("ADMIN CHECK:", {
+  loggedInUserId: authData.user.id,
+  profileId: adminProfile?.id ?? null,
+  profileRole: adminProfile?.role ?? null,
+  profileError: profileError?.message ?? null,
+});
+
+if (profileError) {
+  return response({
+    error: "Admin profile lookup failed",
+    details: profileError.message,
+    userId: authData.user.id,
+  }, 403);
+}
+
+if (
+  String(adminProfile?.role ?? "").trim().toLowerCase() !== "admin"
+) {
+  return response({
+    error: "Admin role mismatch",
+    userId: authData.user.id,
+    actualRole: adminProfile?.role ?? null,
+  }, 403);
+}
 
     const body = await req.json();
 
