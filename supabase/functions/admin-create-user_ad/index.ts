@@ -85,9 +85,10 @@ Deno.serve(async (req) => {
 });
 
 if (profileError) {
+  console.error("ADMIN PROFILE LOOKUP ERROR:", profileError);
+
   return response({
-    error: "Admin profile lookup failed",
-    details: profileError.message,
+    error: "Admin profile lookup failed: " + profileError.message,
     userId: authData.user.id,
   }, 403);
 }
