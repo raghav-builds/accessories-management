@@ -177,7 +177,7 @@ async function loadProfile(user){
   const {data:created,error:insertError}=await supabase.from('profiles').insert({id:user.id,full_name:user.user_metadata?.full_name||user.email?.split('@')[0]||'User',email:user.email,role:'pending'}).select().single();
   if(insertError)throw insertError; data=created;
  }
- return {id:data.id,name:data.full_name||user.email, email:data.email||user.email, role:data.role||'pending', managerId:data.manager_id||null, groupId:data.group_id||null, permissions:data.permissions||null};
+ return {id:data.id,name:data.full_name||user.email, email:data.email||user.email, role:data.role||'pending', managerId:data.manager_id||null, groupId:data.group_id||null, permissions:data.permissions||null, isActive:data.is_active!==false};
 }
 async function loadMyReportingChain(){
  const rr=String(role()).toUpperCase();let rm=null,srm=null,sm=null;
@@ -196,6 +196,14 @@ async function enterApp(user){
  if(!user){currentProfile=null;$('authView').classList.remove('hidden');$('appView').classList.add('hidden');if(realtimeChannel){await supabase.removeChannel(realtimeChannel);realtimeChannel=null;}return;}
  try{
   currentProfile=await loadProfile(user);
+  if(currentProfile.isActive===false){
+   currentProfile=null;
+   await supabase.auth.signOut();
+   $('authView').classList.remove('hidden');
+   $('appView').classList.add('hidden');
+   authMsg('Your account has been disabled by Admin. Please contact Admin.');
+   return;
+  }
   await loadMyReportingChain();
   $('authView').classList.add('hidden');$('appView').classList.remove('hidden');
   $('userMeta').textContent=`${currentProfile.name||user.email} • ${role().toUpperCase()}`;
@@ -351,13 +359,26 @@ let cachedProfiles=[];
 const APP_ROLES=[['RM','RM'],['SRM','SRM'],['SM','SM'],['accessories_manager','Accessories Manager'],['accessories_general_manager','Accessories General Manager'],['CA','CA'],['MD','MD'],['admin','Admin']];
 async function renderUsers(){
  const box=$('userList');if(!box||role().toLowerCase()!=='admin')return;
- const {data,error}=await supabase.from('profiles').select('id,full_name,email,role,manager_id').order('full_name');
- if(error){box.innerHTML=`<div class="notice warn">${esc(errorText(error))}</div>`;return;}cachedProfiles=data||[];
+ const {data,error}=await supabase.from('profiles').select('id,full_name,email,role,manager_id,is_active').order('full_name');
+ if(error){box.innerHTML=`<div class="notice warn">${esc(errorText(error))}</div>`;return;}
+ cachedProfiles=data||[];
  const options=(arr,val)=>arr.map(x=>`<option value="${x.id}" ${val===x.id?'selected':''}>${esc(x.full_name||x.email||x.id)} (${esc(x.role)})</option>`).join('');
- box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Name</th><th>User ID</th><th>Role</th><th>Reporting To</th><th>Save</th></tr></thead><tbody>${cachedProfiles.map(u=>{const parentRole=String(u.role).toUpperCase()==='RM'?'SRM':String(u.role).toUpperCase()==='SRM'?'SM':null;const parents=cachedProfiles.filter(m=>m.id!==u.id&&String(m.role).toUpperCase()===parentRole);return `<tr><td>${esc(u.full_name||'-')}</td><td>${esc(u.email||'-')}</td><td><select id="role_${u.id}">${APP_ROLES.map(([v,l])=>`<option value="${v}" ${u.role===v?'selected':''}>${l}</option>`).join('')}</select></td><td><select id="manager_${u.id}"><option value="">${parentRole?'Select '+parentRole:'Not applicable'}</option>${options(parents,u.manager_id)}</select></td><td><button onclick="saveReportingUser('${u.id}')">Save</button></td></tr>`}).join('')}</tbody></table></div>`;
+ box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Name</th><th>User ID</th><th>Role</th><th>Reporting To</th><th>Status</th><th>Action</th></tr></thead><tbody>${cachedProfiles.map(u=>{const parentRole=String(u.role).toUpperCase()==='RM'?'SRM':String(u.role).toUpperCase()==='SRM'?'SM':null;const parents=cachedProfiles.filter(m=>m.id!==u.id&&String(m.role).toUpperCase()===parentRole);const active=u.is_active!==false;return `<tr><td>${esc(u.full_name||'-')}</td><td>${esc(u.email||'-')}</td><td><select id="role_${u.id}">${APP_ROLES.map(([v,l])=>`<option value="${v}" ${u.role===v?'selected':''}>${l}</option>`).join('')}</select></td><td><select id="manager_${u.id}"><option value="">${parentRole?'Select '+parentRole:'Not applicable'}</option>${options(parents,u.manager_id)}</select></td><td>${active?'<span class="pill completed">Active</span>':'<span class="pill pending">Disabled</span>'}</td><td><button onclick="saveReportingUser('${u.id}')">Save</button> ${u.id!==currentUser.id?`<button class="${active?'danger':'secondary'}" onclick="toggleUserStatus('${u.id}',${!active})">${active?'Disable':'Enable'}</button>`:'<span class="small muted">Your Account</span>'}</td></tr>`}).join('')}</tbody></table></div>`;
  const {data:m,error:me}=await supabase.from('accessory_discount_matrix').select('*').order('approval_level');$('matrixList').innerHTML=me?`<div class="small muted">${esc(errorText(me))}</div>`:(m||[]).map(x=>`<div class="small">Level ${x.approval_level}: ${x.min_discount_pct}% – ${x.max_discount_pct}% → <b>${esc(x.approver_role)}</b> ${x.active?'(Active)':'(Inactive)'}</div>`).join('')||'No approval matrix rows found.';
  await renderRolePermissions();
 }
+window.toggleUserStatus=async(userId,isActive)=>{
+ try{
+  if(role().toLowerCase()!=='admin')throw Error('Admin only.');
+  const action=isActive?'Enable':'Disable';
+  if(!confirm(`Are you sure you want to ${action} this user?`))return;
+  const {data,error}=await supabase.functions.invoke('admin-set-user-status',{body:{user_id:userId,is_active:isActive}});
+  if(error)throw error;
+  if(data?.error)throw Error(data.error);
+  toast(data?.message||`User ${action.toLowerCase()}d successfully.`);
+  await renderUsers();
+ }catch(e){toast(errorText(e));}
+};
 async function refreshManagerOptions(){const r=$('newUserRole').value;const needed=r==='RM'?'SRM':r==='SRM'?'SM':null;const sel=$('newUserManager');if(!needed){sel.innerHTML='<option value="">Not applicable</option>';return;}const {data,error}=await supabase.from('profiles').select('id,full_name,email').eq('role',needed).order('full_name');sel.innerHTML='<option value="">Select '+needed+'</option>'+(data||[]).map(x=>`<option value="${x.id}">${esc(x.full_name||x.email)}</option>`).join('');if(error)toast(errorText(error));}
 $('newUserRole').addEventListener('change',refreshManagerOptions);
 $('createUserBtn').onclick=async()=>{try{if(role().toLowerCase()!=='admin')throw Error('Admin only.');const payload={full_name:$('newUserName').value.trim(),email:$('newUserEmail').value.trim(),password:$('newUserPassword').value,role:$('newUserRole').value,manager_id:$('newUserManager').value||null};if(!payload.full_name||!payload.email||!payload.password)throw Error('Name, User ID/email and password are required.');if(payload.password.length<8)throw Error('Password must be at least 8 characters.');if(payload.role==='RM'&&!payload.manager_id)throw Error('Select the reporting SRM for this RM.');if(payload.role==='SRM'&&!payload.manager_id)throw Error('Select the reporting SM for this SRM.');const {data:{session}}=await supabase.auth.getSession();const resp=await fetch(`${SUPABASE_URL}/functions/v1/admin-create-user`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify(payload)});const out=await resp.json();if(!resp.ok)throw Error(out.error||'User creation failed.');['newUserName','newUserEmail','newUserPassword'].forEach(id=>$(id).value='');$('newUserRole').value='RM';await refreshManagerOptions();await renderUsers();toast('User created successfully.');}catch(e){toast(errorText(e));}};
