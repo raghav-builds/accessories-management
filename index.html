@@ -167,14 +167,14 @@ function canApprove(){return ['admin','accessories_manager','gm_accessories','md
 function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function setAuthMode(signup){$('loginFields').classList.toggle('hidden',signup);$('signupFields').classList.toggle('hidden',!signup);$('authMessage').classList.add('hidden')}
 if($('showSignup'))$('showSignup').onclick=()=>setAuthMode(true);if($('showLogin'))$('showLogin').onclick=()=>setAuthMode(false);
-function errorText(e){
- const m=e?.message||String(e||'Something went wrong.');
- if(/Invalid login credentials/i.test(m))return 'Email or password is incorrect.';
- if(/already registered|User already registered/i.test(m))return 'This email is already registered.';
- if(/Password should be/i.test(m))return 'Password must contain at least 6 characters.';
- if(/row-level security|permission denied|not allowed/i.test(m))return 'Access denied. Please check your Supabase RLS policies and user role.';
- if(/Failed to fetch|NetworkError/i.test(m))return 'Network or Supabase connection problem. Check your Project URL and publishable key.';
- return m;
+function errorText(e) {
+  const m = e?.message || String(e || 'Something went wrong.');
+  if (/Invalid login credentials/i.test(m)) return 'Email or password is incorrect.';
+  if (/already registered|User already registered|already been registered/i.test(m)) return 'This email is already registered.';
+  if (/Password should be/i.test(m)) return 'Password must contain at least 6 characters.';
+  if (/row-level security policy/i.test(m)) return 'Access denied by RLS policy. Check your Supabase table policies and user role.';
+  if (/Failed to fetch|NetworkError/i.test(m)) return 'Network or Supabase connection problem. Check your Project URL and publishable key.';
+  return m;
 }
 async function loadProfile(user){
  let {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).maybeSingle();
