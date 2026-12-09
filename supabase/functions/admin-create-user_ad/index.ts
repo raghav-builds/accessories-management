@@ -171,14 +171,19 @@ Deno.serve(async (req) => {
       );
     }
 
-    const { error: insertError } = await adminClient.from("profiles").insert({
-      id: created.user.id,
-      full_name,
-      email,
-      role,
-      manager_id,
-      is_active: true,
-    });
+      const { error: insertError } = await adminClient
+      .from("profiles")
+      .upsert(
+        {
+          id: created.user.id,
+          full_name,
+          email,
+          role,
+          manager_id,
+          is_active: true,
+        },
+        { onConflict: "id" },
+      );;
 
     if (insertError) {
       await adminClient.auth.admin.deleteUser(created.user.id);
