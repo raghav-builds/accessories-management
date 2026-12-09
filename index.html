@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Accessories Desk</title>
 <style>
-:root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--line:#e4e9f1;--muted:#667085;--green:#138a52;--red:#c0392b}*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#182230}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#e9eef7;color:#23344d}button.danger{background:#b42318}button:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1440px;margin:auto;padding:20px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);background:#fff;padding:28px;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #172b4d12}.brand{font-weight:800;font-size:23px;color:var(--navy)}.brand span{color:var(--blue)}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:13px;font-weight:650;color:#344054}.field input,.field select,.field textarea,.inline-input{width:100%;border:1px solid #d0d7e2;border-radius:9px;padding:10px 11px;background:white;min-width:0}.field textarea{min-height:75px;resize:vertical}.auth-actions{display:flex;gap:9px;margin-top:16px}.auth-actions button{flex:1}.topbar{background:var(--navy);color:white}.topinner{max-width:1440px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.topbar .brand{color:white}.topbar .brand span{color:#8db5ff}.user-meta{font-size:12px;color:#d7e0ee}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;margin-top:18px}.sidebar,.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:14px}.sidebar{padding:12px;height:max-content;position:sticky;top:15px}.navbtn{display:flex;width:100%;text-align:left;gap:10px;align-items:center;background:transparent;color:#344054;margin:3px 0}.navbtn.active{background:#eaf1ff;color:#1749a6}.content{min-width:0}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 16px}.pagehead h1{font-size:23px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px}.stat .num{font-size:25px;font-weight:800;margin-top:6px}.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{border:1px solid #d0d7e2;border-radius:9px;padding:9px 10px;background:white}.toolbar input{min-width:180px;flex:1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:#667085;font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:#fafbfc}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;background:#eef2f7;color:#475467}.pill.pending{background:#fff2d6;color:#935b00}.pill.partial{background:#e9f2ff;color:#175cd3}.pill.completed{background:#dcfae6;color:#067647}.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item-card{border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;align-items:center;gap:9px}.item-card input[type=checkbox]{width:17px;height:17px}.item-card .item-name{font-weight:650;font-size:13px}.item-card .item-sub{font-size:11px;color:var(--muted);margin-top:3px}.qty{width:68px;margin-left:auto;border:1px solid #d0d7e2;border-radius:7px;padding:7px}.notice{padding:11px 13px;background:#eff6ff;border:1px solid #bfdbfe;color:#1749a6;border-radius:10px;font-size:13px;margin-bottom:13px}.notice.warn{background:#fff7e8;border-color:#fedf89;color:#854d0e}.empty{padding:30px;text-align:center;color:var(--muted)}.right{display:flex;gap:8px;justify-content:flex-end}.toast{position:fixed;right:20px;bottom:20px;background:#172b4d;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 6px 25px #0002;z-index:20;max-width:min(420px,calc(100vw - 40px))}.section{display:none}.section.active{display:block}.request-items{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.request-item-row{display:grid;grid-template-columns:1fr 90px 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.request-item-row:last-child{border:0}.issue-input{width:85px;padding:7px;border:1px solid #d0d7e2;border-radius:7px}.mobile-nav{display:none}.price{font-weight:750;color:#1749a6}.summary{display:flex;gap:20px;flex-wrap:wrap;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0}.summary b{font-size:17px}.approval-card{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}.accessory-tile{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}.accessory-photo{width:100%;height:145px;object-fit:contain;background:#f8fafc}.accessory-photo-placeholder{height:145px;display:grid;place-items:center;background:#f8fafc;color:#98a2b3;font-size:12px}.accessory-tile-body{padding:10px;display:flex;gap:8px;align-items:flex-start}.accessory-tile-body .item-name{font-size:13px;font-weight:750}.accessory-tile-body .item-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}.accessory-tile-body input[type=checkbox]{width:18px;height:18px;flex:none;margin-top:2px}.accessory-tile-body .qty{width:62px;flex:none;margin-left:auto}.thumb{width:54px;height:48px;object-fit:contain;background:#f8fafc;border:1px solid var(--line);border-radius:7px}
+:root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--line:#e4e9f1;--muted:#667085;--green:#138a52;--red:#c0392b}*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#182230}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#e9eef7;color:#23344d}button.danger{background:#b42318}button:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1440px;margin:auto;padding:20px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);background:#fff;padding:28px;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #172b4d12}.brand{font-weight:800;font-size:23px;color:var(--navy)}.brand span{color:var(--blue)}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:13px;font-weight:650;color:#344054}.field input,.field select,.field textarea,.inline-input{width:100%;border:1px solid #d0d7e2;border-radius:9px;padding:10px 11px;background:white;min-width:0}.field textarea{min-height:75px;resize:vertical}.auth-actions{display:flex;gap:9px;margin-top:16px}.auth-actions button{flex:1}.topbar{background:var(--navy);color:white}.topinner{max-width:1440px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.topbar .brand{color:white}.topbar .brand span{color:#8db5ff}.user-meta{font-size:12px;color:#d7e0ee}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;margin-top:18px}.sidebar,.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:14px}.sidebar{padding:12px;height:max-content;position:sticky;top:15px}.navbtn{display:flex;width:100%;text-align:left;gap:10px;align-items:center;background:transparent;color:#344054;margin:3px 0}.navbtn.active{background:#eaf1ff;color:#1749a6}.content{min-width:0}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 16px}.pagehead h1{font-size:23px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px}.stat .num{font-size:25px;font-weight:800;margin-top:6px}.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{border:1px solid #d0d7e2;border-radius:9px;padding:9px 10px;background:white}.toolbar input{min-width:180px;flex:1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:#667085;font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:#fafbfc}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;background:#eef2f7;color:#475467}.pill.pending{background:#fff2d6;color:#935b00}.pill.partial{background:#e9f2ff;color:#175cd3}.pill.completed{background:#dcfae6;color:#067647}.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item-card{border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;align-items:center;gap:9px}.item-card input[type=checkbox]{width:17px;height:17px}.item-card .item-name{font-weight:650;font-size:13px}.item-card .item-sub{font-size:11px;color:var(--muted);margin-top:3px}.qty{width:68px;margin-left:auto;border:1px solid #d0d7e2;border-radius:7px;padding:7px}.notice{padding:11px 13px;background:#eff6ff;border:1px solid #bfdbfe;color:#1749a6;border-radius:10px;font-size:13px;margin-bottom:13px}.notice.warn{background:#fff7e8;border-color:#fedf89;color:#854d0e}.empty{padding:30px;text-align:center;color:var(--muted)}.right{display:flex;gap:8px;justify-content:flex-end}.toast{position:fixed;right:20px;bottom:20px;background:#172b4d;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 6px 25px #0002;z-index:20;max-width:min(420px,calc(100vw - 40px))}.section{display:none}.section.active{display:block}.request-items{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.request-item-row{display:grid;grid-template-columns:1fr 90px 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.request-item-row:last-child{border:0}.issue-input{width:85px;padding:7px;border:1px solid #d0d7e2;border-radius:7px}.mobile-nav{display:none}.price{font-weight:750;color:#1749a6}.summary{display:flex;gap:20px;flex-wrap:wrap;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0}.summary b{font-size:17px}.approval-card{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}.accessory-tile{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}.accessory-photo{width:100%;height:145px;object-fit:contain;background:#f8fafc}.accessory-photo-placeholder{height:145px;display:grid;place-items:center;background:#f8fafc;color:#98a2b3;font-size:12px}.accessory-tile-body{padding:10px;display:flex;gap:8px;align-items:flex-start}.accessory-tile-body .item-name{font-size:13px;font-weight:750}.accessory-tile-body .item-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}.accessory-tile-body input[type=checkbox]{width:18px;height:18px;flex:none;margin-top:2px}.accessory-tile-body .qty{width:62px;flex:none;margin-left:auto}.thumb{width:54px;height:48px;object-fit:contain;background:#f8fafc;border:1px solid var(--line);border-radius:7px}.mini-num{width:88px;padding:7px 8px;border:1px solid #d0d7e2;border-radius:8px;background:#fff}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.navbtn{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:12px}.topinner{padding:12px}.user-meta{display:none}.stats{gap:8px}.stat{padding:11px}.stat .num{font-size:21px}.grid2,.grid3,.item-grid{grid-template-columns:1fr}.pagehead{align-items:flex-start;flex-direction:column}.request-item-row{grid-template-columns:1fr 70px 90px}.panel{padding:13px}}
 @media print{.topbar,.sidebar,.no-print,button{display:none!important}.layout{display:block}.panel{border:0}.wrap{padding:0}.section{display:none!important}#requests.section.active,#dashboard.section.active{display:block!important}}
 
@@ -248,7 +248,7 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
     </div>
     <div class="panel"><h2>Existing Users & Reporting Hierarchy</h2><div id="userList"></div></div>
     <div class="panel"><h2>Role-wide Permissions</h2><p class="small muted">Permissions apply to every user assigned to that role. Admin controls Read, Write and Edit.</p><div id="rolePermissionList"></div></div>
-    <div class="panel"><h2>Discount Approval Matrix</h2><p class="small muted">Existing approval thresholds are retained.</p><div id="matrixList"></div></div>
+    <div class="panel"><h2>Discount Approval Matrix</h2><p class="small muted">Edit discount ranges, approval authority role, and active status, then click Save on that row.</p><div id="matrixList"></div></div>
    </section>
   </main>
  </div></div>
@@ -559,7 +559,11 @@ window.sendDiscountOffer=async id=>{try{const pct=Number($(`offerPct_${id}`)?.va
 window.respondDiscountOffer=async(id,action)=>{try{const message=$(`rmReply_${id}`)?.value||'';const {error}=await supabase.rpc('rm_respond_accessory_discount_offer',{p_request_id:id,p_action:action,p_message:message});if(error)throw error;await loadAllData();renderRequestTables();window.openRequest(id);toast(action==='accept'?'Final discount accepted.':'Reply sent to authority.');}catch(e){toast(errorText(e));}};
 
 let cachedProfiles=[];
+let cachedRolePermissions=[];
+let cachedMatrixRows=[];
 const APP_ROLES=[['RM','RM'],['SRM','SRM'],['SM','SM'],['accessories_manager','Accessories Manager'],['accessories_general_manager','Accessories General Manager'],['CA','CA'],['MD','MD'],['admin','Admin']];
+const APPROVER_ROLES=['RM','SRM','SM','accessories_manager','accessories_general_manager','gm_accessories','CA','MD','admin'];
+
 async function renderUsers(){
  const box=$('userList');if(!box||role().toLowerCase()!=='admin')return;
  const {data,error}=await supabase.from('profiles').select('id,full_name,email,role,manager_id,is_active').order('full_name');
@@ -567,9 +571,54 @@ async function renderUsers(){
  cachedProfiles=data||[];
  const options=(arr,val)=>arr.map(x=>`<option value="${x.id}" ${val===x.id?'selected':''}>${esc(x.full_name||x.email||x.id)} (${esc(x.role)})</option>`).join('');
  box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Name</th><th>User ID</th><th>Role</th><th>Reporting To</th><th>Status</th><th>Action</th></tr></thead><tbody>${cachedProfiles.map(u=>{const parentRole=String(u.role).toUpperCase()==='RM'?'SRM':String(u.role).toUpperCase()==='SRM'?'SM':null;const parents=cachedProfiles.filter(m=>m.id!==u.id&&String(m.role).toUpperCase()===parentRole);const active=u.is_active!==false;return `<tr><td>${esc(u.full_name||'-')}</td><td>${esc(u.email||'-')}</td><td><select id="role_${u.id}">${APP_ROLES.map(([v,l])=>`<option value="${v}" ${u.role===v?'selected':''}>${l}</option>`).join('')}</select></td><td><select id="manager_${u.id}"><option value="">${parentRole?'Select '+parentRole:'Not applicable'}</option>${options(parents,u.manager_id)}</select></td><td>${active?'<span class="pill completed">Active</span>':'<span class="pill pending">Disabled</span>'}</td><td><button onclick="saveReportingUser('${u.id}')">Save</button> ${u.id!==currentUser.id?`<button class="${active?'danger':'secondary'}" onclick="toggleUserStatus('${u.id}',${!active})">${active?'Disable':'Enable'}</button>`:'<span class="small muted">Your Account</span>'}</td></tr>`}).join('')}</tbody></table></div>`;
- const {data:m,error:me}=await supabase.from('accessory_discount_matrix').select('*').order('approval_level');$('matrixList').innerHTML=me?`<div class="small muted">${esc(errorText(me))}</div>`:(m||[]).map(x=>`<div class="small">Level ${x.approval_level}: ${x.min_discount_pct}% – ${x.max_discount_pct}% → <b>${esc(x.approver_role)}</b> ${x.active?'(Active)':'(Inactive)'}</div>`).join('')||'No approval matrix rows found.';
+ await renderMatrixEditor();
  await renderRolePermissions();
 }
+
+async function renderMatrixEditor(){
+ const host=$('matrixList');if(!host)return;
+ const {data:m,error:me}=await supabase.from('accessory_discount_matrix').select('*').order('approval_level',{ascending:true});
+ if(me){host.innerHTML=`<div class="notice warn">${esc(errorText(me))}</div>`;return;}
+ cachedMatrixRows=m||[];
+ const roleOpts=cur=>APPROVER_ROLES.map(r=>`<option value="${esc(r)}" ${String(cur||'')===r?'selected':''}>${esc(r)}</option>`).join('');
+ host.innerHTML=cachedMatrixRows.length
+  ?`<div class="table-wrap"><table><thead><tr><th>Level</th><th>Min %</th><th>Max %</th><th>Approver Role</th><th>Active</th><th>Action</th></tr></thead><tbody>${cachedMatrixRows.map(x=>{
+   const id=x.id;
+   const hasRoleInList=APPROVER_ROLES.includes(String(x.approver_role||''));
+   const extraOpt=!hasRoleInList&&x.approver_role?`<option value="${esc(x.approver_role)}" selected>${esc(x.approver_role)}</option>`:'';
+   return `<tr>
+    <td><b>Level ${esc(x.approval_level)}</b></td>
+    <td><input class="mini-num" type="number" step="0.01" min="0" max="100" id="mat_min_${id}" value="${esc(x.min_discount_pct ?? 0)}"></td>
+    <td><input class="mini-num" type="number" step="0.01" min="0" max="100" id="mat_max_${id}" value="${esc(x.max_discount_pct ?? 0)}"></td>
+    <td><select id="mat_role_${id}">${extraOpt}${roleOpts(x.approver_role)}</select></td>
+    <td><input type="checkbox" id="mat_active_${id}" ${x.active!==false?'checked':''}></td>
+    <td><button onclick="saveMatrixRow('${id}')">Save</button></td>
+   </tr>`;
+  }).join('')}</tbody></table></div>`
+  :'<div class="empty">No approval matrix rows found.</div>';
+}
+
+window.saveMatrixRow=async id=>{
+ try{
+  if(role().toLowerCase()!=='admin')throw Error('Admin only.');
+  const minPct=Number($(`mat_min_${id}`)?.value);
+  const maxPct=Number($(`mat_max_${id}`)?.value);
+  const approverRole=String($(`mat_role_${id}`)?.value||'').trim();
+  const active=Boolean($(`mat_active_${id}`)?.checked);
+  if(!Number.isFinite(minPct)||!Number.isFinite(maxPct)||minPct<0||maxPct<0||minPct>maxPct){
+   throw Error('Enter valid Min % and Max % where Min is less than or equal to Max.');
+  }
+  if(!approverRole)throw Error('Select an Approver Role.');
+  const {error}=await supabase
+   .from('accessory_discount_matrix')
+   .update({min_discount_pct:minPct,max_discount_pct:maxPct,approver_role:approverRole,active})
+   .eq('id',id);
+  if(error)throw error;
+  await renderMatrixEditor();
+  toast('Discount matrix updated.');
+ }catch(e){toast(errorText(e));}
+};
+
 window.toggleUserStatus=async(userId,isActive)=>{
  try{
   if(role().toLowerCase()!=='admin')throw Error('Admin only.');
@@ -637,8 +686,36 @@ if (!resp.ok) {
   );
 };['newUserName','newUserEmail','newUserPassword'].forEach(id=>$(id).value='');$('newUserRole').value='RM';await refreshManagerOptions();await renderUsers();toast('User created successfully.');}catch(e){toast(errorText(e));}};
 window.saveReportingUser=async id=>{try{const newRole=$(`role_${id}`).value,managerId=$(`manager_${id}`).value||null;if(newRole==='RM'&&!managerId)throw Error('RM must be assigned to an SRM.');if(newRole==='SRM'&&!managerId)throw Error('SRM must be assigned to an SM.');if(!['RM','SRM'].includes(newRole)&&managerId)throw Error('Only RM and SRM have reporting managers.');const {error}=await supabase.rpc('admin_assign_reporting_profile',{p_user_id:id,p_role:newRole,p_manager_id:managerId,p_group_id:null});if(error)throw error;await renderUsers();toast('Role and reporting hierarchy updated.');}catch(e){toast(errorText(e));}};
-async function renderRolePermissions(){const host=$('rolePermissionList');if(!host)return;const {data,error}=await supabase.from('role_permissions').select('*').order('role');if(error){host.innerHTML=`<div class="notice warn">Permission table not ready: ${esc(errorText(error))}</div>`;return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Role</th><th>Read</th><th>Write</th><th>Edit</th><th>Save</th></tr></thead><tbody>${(data||[]).map(x=>`<tr><td><b>${esc(x.role_label||x.role)}</b></td><td><input type="checkbox" id="pr_${x.role}_read" ${x.can_read?'checked':''}></td><td><input type="checkbox" id="pr_${x.role}_write" ${x.can_write?'checked':''}></td><td><input type="checkbox" id="pr_${x.role}_edit" ${x.can_edit?'checked':''}></td><td><button onclick="saveRolePermission('${x.role}')">Save</button></td></tr>`).join('')}</tbody></table></div>`;}
-window.saveRolePermission=async r=>{try{const row={role:r,can_read:$(`pr_${r}_read`).checked,can_write:$(`pr_${r}_write`).checked,can_edit:$(`pr_${r}_edit`).checked,updated_at:new Date().toISOString()};const {error}=await supabase.from('role_permissions').upsert(row,{onConflict:'role'});if(error)throw error;toast('Role-wide permissions saved.');}catch(e){toast(errorText(e));}};
+
+async function renderRolePermissions(){
+ const host=$('rolePermissionList');if(!host)return;
+ const {data,error}=await supabase.from('role_permissions').select('*').order('role');
+ if(error){host.innerHTML=`<div class="notice warn">Permission table not ready: ${esc(errorText(error))}</div>`;return;}
+ cachedRolePermissions=data||[];
+ host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Role</th><th>Read</th><th>Write</th><th>Edit</th><th>Save</th></tr></thead><tbody>${cachedRolePermissions.map(x=>{
+  const label=x.role_label||x.role;
+  return `<tr><td><b>${esc(label)}</b></td><td><input type="checkbox" id="pr_${esc(x.role)}_read" ${x.can_read?'checked':''}></td><td><input type="checkbox" id="pr_${esc(x.role)}_write" ${x.can_write?'checked':''}></td><td><input type="checkbox" id="pr_${esc(x.role)}_edit" ${x.can_edit?'checked':''}></td><td><button onclick="saveRolePermission('${esc(x.role)}')">Save</button></td></tr>`;
+ }).join('')}</tbody></table></div>`;
+}
+
+window.saveRolePermission=async r=>{
+ try{
+  const existing=cachedRolePermissions.find(x=>String(x.role)===String(r));
+  const roleLabel=String(existing?.role_label||r||'').trim()||String(r);
+  const row={
+   role:r,
+   role_label:roleLabel,
+   can_read:Boolean($(`pr_${r}_read`)?.checked),
+   can_write:Boolean($(`pr_${r}_write`)?.checked),
+   can_edit:Boolean($(`pr_${r}_edit`)?.checked),
+   updated_at:new Date().toISOString()
+  };
+  const {error}=await supabase.from('role_permissions').upsert(row,{onConflict:'role'});
+  if(error)throw error;
+  await renderRolePermissions();
+  toast('Role-wide permissions saved.');
+ }catch(e){toast(errorText(e));}
+};
 </script>
 </body>
 </html>
