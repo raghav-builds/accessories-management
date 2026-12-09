@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Accessories Desk</title>
 <style>
-:root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--line:#e4e9f1;--muted:#667085;--green:#138a52;--red:#c0392b}*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#182230}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#e9eef7;color:#23344d}button.danger{background:#b42318}button:disabled{opacity:.55;cursor:not--allowed}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1440px;margin:auto;padding:20px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);background:#fff;padding:28px;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #172b4d12}.brand{font-weight:800;font-size:23px;color:var(--navy)}.brand span{color:var(--blue)}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:13px;font-weight:650;color:#344054}.field input,.field select,.field textarea,.inline-input{width:100%;border:1px solid #d0d7e2;border-radius:9px;padding:10px 11px;background:white;min-width:0}.field textarea{min-height:75px;resize:vertical}.auth-actions{display:flex;gap:9px;margin-top:16px}.auth-actions button{flex:1}.topbar{background:var(--navy);color:white}.topinner{max-width:1440px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.topbar .brand{color:white}.topbar .brand span{color:#8db5ff}.user-meta{font-size:12px;color:#d7e0ee}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;margin-top:18px}.sidebar,.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:14px}.sidebar{padding:12px;height:max-content;position:sticky;top:15px}.navbtn{display:flex;width:100%;text-align:left;gap:10px;align-items:center;background:transparent;color:#344054;margin:3px 0}.navbtn.active{background:#eaf1ff;color:#1749a6}.content{min-width:0}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 16px}.pagehead h1{font-size:23px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px}.stat .num{font-size:25px;font-weight:800;margin-top:6px}.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{border:1px solid #d0d7e2;border-radius:9px;padding:9px 10px;background:white}.toolbar input{min-width:180px;flex:1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:#667085;font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:#fafbfc}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;background:#eef2f7;color:#475467}.pill.pending{background:#fff2d6;color:#935b00}.pill.partial{background:#e9f2ff;color:#175cd3}.pill.completed{background:#dcfae6;color:#067647}.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item-card{border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;align-items:center;gap:9px}.item-card input[type=checkbox]{width:17px;height:17px}.item-card .item-name{font-weight:650;font-size:13px}.item-card .item-sub{font-size:11px;color:var(--muted);margin-top:3px}.qty{width:68px;margin-left:auto;border:1px solid #d0d7e2;border-radius:7px;padding:7px}.notice{padding:11px 13px;background:#eff6ff;border:1px solid #bfdbfe;color:#1749a6;border-radius:10px;font-size:13px;margin-bottom:13px}.notice.warn{background:#fff7e8;border-color:#fedf89;color:#854d0e}.empty{padding:30px;text-align:center;color:var(--muted)}.right{display:flex;gap:8px;justify-content:flex-end}.toast{position:fixed;right:20px;bottom:20px;background:#172b4d;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 6px 25px #0002;z-index:20;max-width:min(420px,calc(100vw - 40px))}.section{display:none}.section.active{display:block}.request-items{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.request-item-row{display:grid;grid-template-columns:1fr 90px 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.request-item-row:last-child{border:0}.issue-input{width:85px;padding:7px;border:1px solid #d0d7e2;border-radius:7px}.mobile-nav{display:none}.price{font-weight:750;color:#1749a6}.summary{display:flex;gap:20px;flex-wrap:wrap;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0}.summary b{font-size:17px}.approval-card{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}.accessory-tile{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}.accessory-photo{width:100%;height:145px;object-fit:contain;background:#f8fafc}.accessory-photo-placeholder{height:145px;display:grid;place-items:center;background:#f8fafc;color:#98a2b3;font-size:12px}.accessory-tile-body{padding:10px;display:flex;gap:8px;align-items:flex-start}.accessory-tile-body .item-name{font-size:13px;font-weight:750}.accessory-tile-body .item-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}.accessory-tile-body input[type=checkbox]{width:18px;height:18px;flex:none;margin-top:2px}.accessory-tile-body .qty{width:62px;flex:none;margin-left:auto}.thumb{width:54px;height:48px;object-fit:contain;background:#f8fafc;border:1px solid var(--line);border-radius:7px}
+:root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--line:#e4e9f1;--muted:#667085;--green:#138a52;--red:#c0392b}*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#182230}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#e9eef7;color:#23344d}button.danger{background:#b42318}button:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1440px;margin:auto;padding:20px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);background:#fff;padding:28px;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #172b4d12}.brand{font-weight:800;font-size:23px;color:var(--navy)}.brand span{color:var(--blue)}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:13px;font-weight:650;color:#344054}.field input,.field select,.field textarea,.inline-input{width:100%;border:1px solid #d0d7e2;border-radius:9px;padding:10px 11px;background:white;min-width:0}.field textarea{min-height:75px;resize:vertical}.auth-actions{display:flex;gap:9px;margin-top:16px}.auth-actions button{flex:1}.topbar{background:var(--navy);color:white}.topinner{max-width:1440px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.topbar .brand{color:white}.topbar .brand span{color:#8db5ff}.user-meta{font-size:12px;color:#d7e0ee}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;margin-top:18px}.sidebar,.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:14px}.sidebar{padding:12px;height:max-content;position:sticky;top:15px}.navbtn{display:flex;width:100%;text-align:left;gap:10px;align-items:center;background:transparent;color:#344054;margin:3px 0}.navbtn.active{background:#eaf1ff;color:#1749a6}.content{min-width:0}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 16px}.pagehead h1{font-size:23px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px}.stat .num{font-size:25px;font-weight:800;margin-top:6px}.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{border:1px solid #d0d7e2;border-radius:9px;padding:9px 10px;background:white}.toolbar input{min-width:180px;flex:1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:#667085;font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:#fafbfc}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;background:#eef2f7;color:#475467}.pill.pending{background:#fff2d6;color:#935b00}.pill.partial{background:#e9f2ff;color:#175cd3}.pill.completed{background:#dcfae6;color:#067647}.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item-card{border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;align-items:center;gap:9px}.item-card input[type=checkbox]{width:17px;height:17px}.item-card .item-name{font-weight:650;font-size:13px}.item-card .item-sub{font-size:11px;color:var(--muted);margin-top:3px}.qty{width:68px;margin-left:auto;border:1px solid #d0d7e2;border-radius:7px;padding:7px}.notice{padding:11px 13px;background:#eff6ff;border:1px solid #bfdbfe;color:#1749a6;border-radius:10px;font-size:13px;margin-bottom:13px}.notice.warn{background:#fff7e8;border-color:#fedf89;color:#854d0e}.empty{padding:30px;text-align:center;color:var(--muted)}.right{display:flex;gap:8px;justify-content:flex-end}.toast{position:fixed;right:20px;bottom:20px;background:#172b4d;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 6px 25px #0002;z-index:20;max-width:min(420px,calc(100vw - 40px))}.section{display:none}.section.active{display:block}.request-items{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.request-item-row{display:grid;grid-template-columns:1fr 90px 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.request-item-row:last-child{border:0}.issue-input{width:85px;padding:7px;border:1px solid #d0d7e2;border-radius:7px}.mobile-nav{display:none}.price{font-weight:750;color:#1749a6}.summary{display:flex;gap:20px;flex-wrap:wrap;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0}.summary b{font-size:17px}.approval-card{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}.accessory-tile{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}.accessory-photo{width:100%;height:145px;object-fit:contain;background:#f8fafc}.accessory-photo-placeholder{height:145px;display:grid;place-items:center;background:#f8fafc;color:#98a2b3;font-size:12px}.accessory-tile-body{padding:10px;display:flex;gap:8px;align-items:flex-start}.accessory-tile-body .item-name{font-size:13px;font-weight:750}.accessory-tile-body .item-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}.accessory-tile-body input[type=checkbox]{width:18px;height:18px;flex:none;margin-top:2px}.accessory-tile-body .qty{width:62px;flex:none;margin-left:auto}.thumb{width:54px;height:48px;object-fit:contain;background:#f8fafc;border:1px solid var(--line);border-radius:7px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.navbtn{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:12px}.topinner{padding:12px}.user-meta{display:none}.stats{gap:8px}.stat{padding:11px}.stat .num{font-size:21px}.grid2,.grid3,.item-grid{grid-template-columns:1fr}.pagehead{align-items:flex-start;flex-direction:column}.request-item-row{grid-template-columns:1fr 70px 90px}.panel{padding:13px}}
 @media print{.topbar,.sidebar,.no-print,button{display:none!important}.layout{display:block}.panel{border:0}.wrap{padding:0}.section{display:none!important}#requests.section.active{display:block!important}}
 
@@ -20,6 +20,79 @@ button{background:linear-gradient(110deg,#4f46e5,#6366f1);box-shadow:0 4px 12px 
 th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
 .report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.report-kpi{background:linear-gradient(135deg,#fff,#f1f3ff);border:1px solid #e2e7ff;border-radius:14px;padding:14px}.report-kpi b{font-size:20px;color:#3730a3}
 @media(max-width:560px){.report-kpis{grid-template-columns:1fr}}
+
+/* Fancy interactive dashboard cards */
+#dashboard .stats{gap:16px;margin-bottom:20px}
+#dashboard .stat{
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  padding:18px 18px 16px;
+  border-radius:18px;
+  background:linear-gradient(160deg,#ffffff 0%,#f8faff 100%);
+  border:1px solid #e2e8f6;
+  box-shadow:0 10px 26px rgba(23,37,84,0.06);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,border-color .2s ease;
+  user-select:none;
+}
+#dashboard .stat::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:var(--card-accent,#4f46e5);
+  opacity:.72;
+  transition:height .2s ease,opacity .2s ease;
+}
+#dashboard .stat[data-dash-filter="all"]{--card-accent:#4f46e5}
+#dashboard .stat[data-dash-filter="Pending"]{--card-accent:#d97706}
+#dashboard .stat[data-dash-filter="Partial"]{--card-accent:#0284c7}
+#dashboard .stat[data-dash-filter="Completed"]{--card-accent:#059669}
+#dashboard .stat:hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb,var(--card-accent) 45%,#cbd5e1);
+  box-shadow:0 16px 32px rgba(23,37,84,0.11);
+}
+#dashboard .stat:hover::before{height:5px;opacity:1}
+#dashboard .stat.active{
+  transform:translateY(-2px);
+  border-color:var(--card-accent);
+  background:linear-gradient(160deg,#ffffff 0%,color-mix(in srgb,var(--card-accent) 7%,#ffffff) 100%);
+  box-shadow:0 14px 30px color-mix(in srgb,var(--card-accent) 20%,transparent);
+}
+#dashboard .stat.active::before{height:5px;opacity:1}
+#dashboard .stat .stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#dashboard .stat .stat-tag{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--card-accent) 12%,#ffffff);
+  color:var(--card-accent);
+}
+#dashboard .stat .num{
+  font-size:28px;
+  font-weight:850;
+  letter-spacing:-0.02em;
+  margin-top:10px;
+  color:#0f172a;
+}
+#dashboard .stat .stat-hint{
+  margin-top:6px;
+  font-size:11px;
+  color:var(--muted);
+}
+#dashboard .dash-panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+#dashboard .dash-panel-head h2{margin:0}
 </style>
 </head>
 <body>
@@ -56,9 +129,36 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
   </aside>
   <main class="content">
    <section id="dashboard" class="section active">
-    <div class="pagehead"><div><h1>Dashboard</h1><div class="muted small">Live overview of accessories requests</div></div><button onclick="showPage('newRequest')">＋ Create Request</button></div>
-    <div class="stats"><div class="stat"><div class="muted small">Total Requests</div><div class="num" id="statTotal">0</div></div><div class="stat"><div class="muted small">Pending</div><div class="num" id="statPending">0</div></div><div class="stat"><div class="muted small">Processing</div><div class="num" id="statPartial">0</div></div><div class="stat"><div class="muted small">Completed</div><div class="num" id="statCompleted">0</div></div></div>
-    <div class="panel"><h2>Recent Requests</h2><div id="recentRequests" class="table-wrap"><div class="empty">Loading requests...</div></div></div>
+    <div class="pagehead"><div><h1>Dashboard</h1><div class="muted small">Live overview of accessories requests — click any card to filter</div></div><button onclick="showPage('newRequest')">＋ Create Request</button></div>
+    <div class="stats">
+     <div class="stat active" data-dash-filter="all" role="button" tabindex="0" onclick="filterDashboard('all')">
+      <div class="stat-top"><span class="muted small">Total Requests</span><span class="stat-tag">All</span></div>
+      <div class="num" id="statTotal">0</div>
+      <div class="stat-hint">Latest requests overview</div>
+     </div>
+     <div class="stat" data-dash-filter="Pending" role="button" tabindex="0" onclick="filterDashboard('Pending')">
+      <div class="stat-top"><span class="muted small">Pending</span><span class="stat-tag">Awaiting</span></div>
+      <div class="num" id="statPending">0</div>
+      <div class="stat-hint">Click to view pending only</div>
+     </div>
+     <div class="stat" data-dash-filter="Partial" role="button" tabindex="0" onclick="filterDashboard('Partial')">
+      <div class="stat-top"><span class="muted small">Processing</span><span class="stat-tag">In Issue</span></div>
+      <div class="num" id="statPartial">0</div>
+      <div class="stat-hint">Click to view processing only</div>
+     </div>
+     <div class="stat" data-dash-filter="Completed" role="button" tabindex="0" onclick="filterDashboard('Completed')">
+      <div class="stat-top"><span class="muted small">Completed</span><span class="stat-tag">Issued</span></div>
+      <div class="num" id="statCompleted">0</div>
+      <div class="stat-hint">Click to view completed only</div>
+     </div>
+    </div>
+    <div class="panel">
+     <div class="dash-panel-head">
+      <h2 id="recentRequestsTitle">Recent Requests (All)</h2>
+      <span class="pill" id="dashFilterBadge">Showing All</span>
+     </div>
+     <div id="recentRequests" class="table-wrap"><div class="empty">Loading requests...</div></div>
+    </div>
    </section>
    <section id="newRequest" class="section">
     <div class="pagehead"><div><h1>Create Accessories Request</h1><div class="muted small">Select vehicle, then choose accessories and quantities</div></div></div>
@@ -153,7 +253,7 @@ const SUPABASE_URL = 'https://nhrtfqskmtlsfufkfphj.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YZBQDMIAkYVesvU--5Te5g_w9HLii0f';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-let currentUser=null, currentProfile=null, accessories=[], requests=[], selectedRequest=null, realtimeChannel=null;
+let currentUser=null, currentProfile=null, accessories=[], requests=[], selectedRequest=null, realtimeChannel=null, dashboardFilter='all';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').trim().toLowerCase();
@@ -278,11 +378,48 @@ document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>s
 function fillModelOptions(){const models=[...new Set(accessories.map(a=>a.model).filter(Boolean))].sort();$('modelOptions').innerHTML=models.map(x=>`<option value="${esc(x)}">`).join('');$('catalogModelFilter').innerHTML='<option value="all">All Models</option>'+models.map(x=>`<option>${esc(x)}</option>`).join('');updateVariantOptions()}
 function updateVariantOptions(){const m=norm($('reqModel').value);const variants=[...new Set(accessories.filter(a=>norm(a.model)===m).map(a=>a.variant).filter(v=>v&&norm(v)!=='all'))].sort();$('variantOptions').innerHTML=variants.map(x=>`<option value="${esc(x)}">`).join('')}
 $('reqModel').addEventListener('input',()=>{updateVariantOptions();renderRequestCatalog()});$('reqVariant').addEventListener('input',renderRequestCatalog);$('catalogSearchReq').addEventListener('input',renderRequestCatalog);
-function renderDashboard(){const count=s=>requests.filter(r=>r.status===s).length;$('statTotal').textContent=requests.length;$('statPending').textContent=count('Pending');$('statPartial').textContent=count('Partial');$('statCompleted').textContent=count('Completed');$('recentRequests').innerHTML=requestTable(requests.slice(0,7),false)}
+
+window.filterDashboard=status=>{
+ dashboardFilter=status||'all';
+ renderDashboard();
+};
+document.addEventListener('keydown',e=>{
+ const card=e.target?.closest?.('#dashboard .stat[data-dash-filter]');
+ if(card&&(e.key==='Enter'||e.key===' ')){
+  e.preventDefault();
+  filterDashboard(card.dataset.dashFilter);
+ }
+});
+
+function renderDashboard(){
+ const count=s=>requests.filter(r=>r.status===s).length;
+ $('statTotal').textContent=requests.length;
+ $('statPending').textContent=count('Pending');
+ $('statPartial').textContent=count('Partial');
+ $('statCompleted').textContent=count('Completed');
+
+ document.querySelectorAll('#dashboard .stat[data-dash-filter]').forEach(card=>{
+  card.classList.toggle('active',card.dataset.dashFilter===dashboardFilter);
+ });
+
+ const meta={
+  all:{title:'Recent Requests (All)',badge:'Showing All'},
+  Pending:{title:'Pending Requests',badge:'Pending Filter'},
+  Partial:{title:'Processing Requests',badge:'Processing Filter'},
+  Completed:{title:'Completed Requests',badge:'Completed Filter'}
+ };
+ const activeMeta=meta[dashboardFilter]||meta.all;
+ if($('recentRequestsTitle'))$('recentRequestsTitle').textContent=activeMeta.title;
+ if($('dashFilterBadge'))$('dashFilterBadge').textContent=activeMeta.badge;
+
+ const list=dashboardFilter==='all'?requests.slice(0,7):requests.filter(r=>r.status===dashboardFilter);
+ $('recentRequests').innerHTML=requestTable(list,false);
+}
+
 function requestTable(list,actions=true){if(!list.length)return '<div class="empty">No requests found.</div>';return `<table><thead><tr><th>Request No.</th><th>Date</th><th>Vehicle</th><th>Customer</th><th>Items</th><th>Status</th><th></th></tr></thead><tbody>${list.map(r=>`<tr><td><b>${esc(r.requestNo)}</b></td><td>${dateText(r.createdAt)}</td><td>${esc(r.model)} / ${esc(r.variant)}</td><td>${esc(r.customerName||'-')}</td><td>${r.items?.length||0}</td><td>${statusPill(r.status)}</td><td>${actions?`<button class="secondary" onclick="openRequest('${r.id}')">View</button>`:''}</td></tr>`).join('')}</tbody></table>`}
 function statusPill(s){return `<span class="pill ${(s||'Pending').toLowerCase()}">${esc(s||'Pending')}</span>`}
 function dateText(ts){try{const d=new Date(ts);return isNaN(d)?'-':d.toLocaleDateString('en-IN')}catch{return '-'}}
-function renderRequestTables(){const term=norm($('requestSearch')?.value);const status=$('statusFilter')?.value||'all';const filtered=requests.filter(r=>(status==='all'||r.status===status)&&(!term||[r.requestNo,r.model,r.variant,r.customerName,r.chassisNo,r.vehicleNo].some(v=>norm(v).includes(term))));if($('allRequests'))$('allRequests').innerHTML=requestTable(filtered);if($('recentRequests'))$('recentRequests').innerHTML=requestTable(requests.slice(0,7),false);renderIssueDesk()}
+function renderRequestTables(){const term=norm($('requestSearch')?.value);const status=$('statusFilter')?.value||'all';const filtered=requests.filter(r=>(status==='all'||r.status===status)&&(!term||[r.requestNo,r.model,r.variant,r.customerName,r.chassisNo,r.vehicleNo].some(v=>norm(v).includes(term))));if($('allRequests'))$('allRequests').innerHTML=requestTable(filtered);if($('recentRequests'))renderDashboard();renderIssueDesk()}
 $('requestSearch').addEventListener('input',renderRequestTables);$('statusFilter').addEventListener('change',renderRequestTables);
 function renderReports(){const from=$('reportFrom')?.value||'',to=$('reportTo')?.value||'',term=norm($('reportSearch')?.value),status=$('reportStatus')?.value||'all';const list=requests.filter(r=>{const d=new Date(r.createdAt);const day=new Date(d.getFullYear(),d.getMonth(),d.getDate());const start=from?new Date(from+'T00:00:00'):null;const end=to?new Date(to+'T23:59:59'):null;return(!start||day>=start)&&(!end||day<=end)&&(status==='all'||r.status===status)&&(!term||[r.requestNo,r.customerName,r.chassisNo].some(v=>norm(v).includes(term)));});const net=list.reduce((n,r)=>n+Number(r.netTotal||0),0);$('reportCount').textContent=list.length;$('reportItems').textContent=list.reduce((n,r)=>n+(r.items||[]).reduce((a,x)=>a+Number(x.qty||0),0),0);$('reportAmount').textContent=money(net);$('reportDDL').textContent=money(net/1.49);$('reportResults').innerHTML=list.length?`<table><thead><tr><th>Request No.</th><th>Date</th><th>Customer</th><th>Model</th><th>RM</th><th>SRM</th><th>Net Amount</th><th>DDL Price</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.requestNo)}</td><td>${dateText(r.createdAt)}</td><td>${esc(r.customerName||'-')}</td><td>${esc(r.model)}</td><td>${esc(r.rmName||r.createdByName||'-')}</td><td>${esc(r.srmName||'-')}</td><td>${money(r.netTotal)}</td><td>${money(Number(r.netTotal||0)/1.49)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No matching requests found.</div>';const by=new Map();list.forEach(r=>{const k=[r.smName||'Unassigned SM',r.srmName||'Unassigned SRM',r.rmName||r.createdByName||'Unassigned RM'].join(' / ');const x=by.get(k)||{name:k,count:0,net:0};x.count++;x.net+=Number(r.netTotal||0);by.set(k,x)});$('reportTeamSummary').innerHTML=by.size?`<table><thead><tr><th>SM / SRM / RM Team</th><th>Requests</th><th>Net Amount</th><th>DDL Price</th></tr></thead><tbody>${[...by.values()].sort((a,b)=>b.net-a.net).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.count}</td><td>${money(x.net)}</td><td>${money(x.net/1.49)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No team data for this period.</div>';}
 $('runReportBtn').addEventListener('click',renderReports);['reportFrom','reportTo','reportSearch','reportStatus'].forEach(id=>$(id).addEventListener(id==='reportSearch'?'input':'change',renderReports));$('clearReportBtn').addEventListener('click',()=>{['reportFrom','reportTo','reportSearch'].forEach(id=>$(id).value='');$('reportStatus').value='all';renderReports()});
@@ -470,8 +607,6 @@ if (!resp.ok) {
 window.saveReportingUser=async id=>{try{const newRole=$(`role_${id}`).value,managerId=$(`manager_${id}`).value||null;if(newRole==='RM'&&!managerId)throw Error('RM must be assigned to an SRM.');if(newRole==='SRM'&&!managerId)throw Error('SRM must be assigned to an SM.');if(!['RM','SRM'].includes(newRole)&&managerId)throw Error('Only RM and SRM have reporting managers.');const {error}=await supabase.rpc('admin_assign_reporting_profile',{p_user_id:id,p_role:newRole,p_manager_id:managerId,p_group_id:null});if(error)throw error;await renderUsers();toast('Role and reporting hierarchy updated.');}catch(e){toast(errorText(e));}};
 async function renderRolePermissions(){const host=$('rolePermissionList');if(!host)return;const {data,error}=await supabase.from('role_permissions').select('*').order('role');if(error){host.innerHTML=`<div class="notice warn">Permission table not ready: ${esc(errorText(error))}</div>`;return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Role</th><th>Read</th><th>Write</th><th>Edit</th><th>Save</th></tr></thead><tbody>${(data||[]).map(x=>`<tr><td><b>${esc(x.role_label||x.role)}</b></td><td><input type="checkbox" id="pr_${x.role}_read" ${x.can_read?'checked':''}></td><td><input type="checkbox" id="pr_${x.role}_write" ${x.can_write?'checked':''}></td><td><input type="checkbox" id="pr_${x.role}_edit" ${x.can_edit?'checked':''}></td><td><button onclick="saveRolePermission('${x.role}')">Save</button></td></tr>`).join('')}</tbody></table></div>`;}
 window.saveRolePermission=async r=>{try{const row={role:r,can_read:$(`pr_${r}_read`).checked,can_write:$(`pr_${r}_write`).checked,can_edit:$(`pr_${r}_edit`).checked,updated_at:new Date().toISOString()};const {error}=await supabase.from('role_permissions').upsert(row,{onConflict:'role'});if(error)throw error;toast('Role-wide permissions saved.');}catch(e){toast(errorText(e));}};
-
-
 </script>
 </body>
 </html>
