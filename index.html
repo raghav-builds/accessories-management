@@ -98,6 +98,7 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
 .notif-btn{position:relative;background:#ffffff1a;color:#fff;border:1px solid #ffffff2e;padding:8px 12px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;box-shadow:none}
 .notif-btn:hover{background:#ffffff2b}
 .notif-badge{background:#ef4444;color:#fff;font-size:11px;font-weight:800;padding:2px 6px;border-radius:999px;line-height:1}
+.notif-badge.zero{display:none}
 .notif-banner{background:linear-gradient(100deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:14px;padding:13px 16px;margin-bottom:16px;box-shadow:0 6px 20px #4f46e512}
 .notif-banner-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
 .notif-banner-title{font-weight:800;color:#312e81;font-size:14px;display:flex;align-items:center;gap:8px}
@@ -302,7 +303,7 @@ const SUPABASE_URL = 'https://nhrtfqskmtlsfufkfphj.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YZBQDMIAkYVesvU--5Te5g_w9HLii0f';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-let currentUser=null, currentProfile=null, accessories=[], requests=[], selectedRequest=null, realtimeChannel=null, dashboardFilter='all', loginNotifShownForUser=null, notifDismissed=false;
+let currentUser=null, currentProfile=null, accessories=[], requests=[], selectedRequest=null, realtimeChannel=null, dashboardFilter='all', loginNotifShownForUser=null, notifDismissed=false, latestNotifItems=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').trim().toLowerCase();
@@ -501,28 +502,52 @@ async function buildUserNotifications(){
  return items;
 }
 
+function getSeenNotifIds(){
+ try{
+  if(!currentUser)return new Set();
+  const raw=localStorage.getItem('seen_notifs_'+currentUser.id);
+  return new Set(raw?JSON.parse(raw):[]);
+ }catch{return new Set();}
+}
+function markAllNotificationsSeen(items=latestNotifItems){
+ try{
+  if(!currentUser)return;
+  const seen=getSeenNotifIds();
+  (items||[]).forEach(it=>seen.add(it.id));
+  localStorage.setItem('seen_notifs_'+currentUser.id,JSON.stringify([...seen]));
+  const badge=$('notifCountBadge'),bCount=$('notifBannerCount');
+  if(badge){badge.textContent='0';badge.classList.add('zero');}
+  if(bCount)bCount.textContent=`${(items||[]).length} total`;
+ }catch{}
+}
 async function refreshUserNotifications(onLogin=false){
  try{
   if(!currentUser||!currentProfile)return;
   const items=await buildUserNotifications();
+  latestNotifItems=items;
+  const seen=getSeenNotifIds();
+  const unseenItems=items.filter(it=>!seen.has(it.id));
   const btn=$('notifToggleBtn'),badge=$('notifCountBadge'),banner=$('loginNotifBanner'),listEl=$('loginNotifList'),bCount=$('notifBannerCount');
   if(btn&&badge){
    btn.classList.remove('hidden');
-   badge.textContent=items.length;
+   badge.textContent=unseenItems.length;
+   badge.classList.toggle('zero',unseenItems.length===0);
   }
   if(!banner||!listEl)return;
   if(!items.length){
    banner.classList.add('hidden');
    return;
   }
-  if(bCount)bCount.textContent=items.length;
-  listEl.innerHTML=items.map(it=>`<div class="notif-item"><div><div class="notif-item-text"><b>${esc(it.title)}</b></div><div class="notif-item-meta">${esc(it.detail||'')}</div></div>${it.actionLabel&&it.onClick?`<button class="secondary" style="padding:6px 11px;font-size:12px" onclick="${it.onClick}">${esc(it.actionLabel)}</button>`:''}</div>`).join('');
-  if(onLogin){
+  if(bCount)bCount.textContent=unseenItems.length?`${unseenItems.length} new`:`${items.length} total`;
+  listEl.innerHTML=items.map(it=>`<div class="notif-item"><div><div class="notif-item-text"><b>${esc(it.title)}</b></div><div class="notif-item-meta">${esc(it.detail||'')}</div></div>${it.actionLabel&&it.onClick?`<button class="secondary" style="padding:6px 11px;font-size:12px" onclick="markAllNotificationsSeen();${it.onClick}">${esc(it.actionLabel)}</button>`:''}</div>`).join('');
+  if(onLogin&&unseenItems.length){
    notifDismissed=false;
    banner.classList.remove('hidden');
-   toast(`You have ${items.length} notification${items.length>1?'s':''}.`);
-  } else if(!notifDismissed){
+   toast(`You have ${unseenItems.length} new notification${unseenItems.length>1?'s':''}.`);
+  } else if(!notifDismissed&&unseenItems.length){
    banner.classList.remove('hidden');
+  } else if(!unseenItems.length&&onLogin){
+   banner.classList.add('hidden');
   }
  }catch(e){console.warn('Notification check skipped:',e);}
 }
@@ -532,10 +557,12 @@ if($('notifToggleBtn'))$('notifToggleBtn').onclick=()=>{
  const willShow=banner.classList.contains('hidden');
  notifDismissed=!willShow;
  banner.classList.toggle('hidden',!willShow);
+ markAllNotificationsSeen();
 };
 if($('dismissNotifBtn'))$('dismissNotifBtn').onclick=()=>{
  notifDismissed=true;
  $('loginNotifBanner').classList.add('hidden');
+ markAllNotificationsSeen();
 };
 
  renderCatalog();renderRequestCatalog();renderRequestTables();fillModelOptions();renderDashboard();
