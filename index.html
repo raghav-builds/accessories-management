@@ -93,6 +93,18 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
   flex-wrap:wrap;
 }
 #dashboard .dash-panel-head h2{margin:0}
+
+/* Login & Live Notifications */
+.notif-btn{position:relative;background:#ffffff1a;color:#fff;border:1px solid #ffffff2e;padding:8px 12px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;box-shadow:none}
+.notif-btn:hover{background:#ffffff2b}
+.notif-badge{background:#ef4444;color:#fff;font-size:11px;font-weight:800;padding:2px 6px;border-radius:999px;line-height:1}
+.notif-banner{background:linear-gradient(100deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:14px;padding:13px 16px;margin-bottom:16px;box-shadow:0 6px 20px #4f46e512}
+.notif-banner-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.notif-banner-title{font-weight:800;color:#312e81;font-size:14px;display:flex;align-items:center;gap:8px}
+.notif-list{display:flex;flex-direction:column;gap:7px}
+.notif-item{background:#fff;border:1px solid #e0e7ff;border-radius:10px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.notif-item-text{font-size:13px;color:#1e293b}
+.notif-item-meta{font-size:11px;color:var(--muted);margin-top:2px}
 </style>
 </head>
 <body>
@@ -115,7 +127,7 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
  </div>
 </div>
 <div id="appView" class="hidden">
- <header class="topbar"><div class="topinner"><div class="brand">ACCESSORIES<span> DESK</span></div><div style="display:flex;align-items:center;gap:14px"><div class="user-meta" id="userMeta"></div><button class="secondary" id="logoutBtn">Logout</button></div></div></header>
+ <header class="topbar"><div class="topinner"><div class="brand">ACCESSORIES<span> DESK</span></div><div style="display:flex;align-items:center;gap:10px"><button class="notif-btn hidden" id="notifToggleBtn" title="Notifications">🔔 <span id="notifCountBadge" class="notif-badge">0</span></button><div class="user-meta" id="userMeta"></div><button class="secondary" id="logoutBtn">Logout</button></div></div></header>
  <div class="wrap"><div class="layout">
   <aside class="sidebar no-print">
    <button class="navbtn active" data-page="dashboard" id="dashboardNav">▦ Dashboard</button>
@@ -128,6 +140,15 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
    <button class="navbtn" data-page="users" id="usersNav">♙ User & Roles</button>
   </aside>
   <main class="content">
+   <div id="loginNotifBanner" class="notif-banner hidden no-print">
+    <div class="notif-banner-head">
+     <div class="notif-banner-title">🔔 Notifications <span class="pill" id="notifBannerCount">0</span></div>
+     <div style="display:flex;gap:8px">
+      <button class="secondary" style="padding:6px 10px;font-size:12px" id="dismissNotifBtn">Hide</button>
+     </div>
+    </div>
+    <div id="loginNotifList" class="notif-list"></div>
+   </div>
    <section id="dashboard" class="section active">
     <div class="pagehead"><div><h1>Dashboard</h1><div class="muted small">Live overview of accessories requests — click any card to filter</div></div><button onclick="showPage('newRequest')">＋ Create Request</button></div>
     <div class="stats">
@@ -281,7 +302,7 @@ const SUPABASE_URL = 'https://nhrtfqskmtlsfufkfphj.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YZBQDMIAkYVesvU--5Te5g_w9HLii0f';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-let currentUser=null, currentProfile=null, accessories=[], requests=[], selectedRequest=null, realtimeChannel=null, dashboardFilter='all';
+let currentUser=null, currentProfile=null, accessories=[], requests=[], selectedRequest=null, realtimeChannel=null, dashboardFilter='all', loginNotifShownForUser=null, notifDismissed=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').trim().toLowerCase();
@@ -328,7 +349,7 @@ async function loadMyReportingChain(){
 }
 async function enterApp(user){
  currentUser=user;
- if(!user){currentProfile=null;$('authView').classList.remove('hidden');$('appView').classList.add('hidden');if(realtimeChannel){await supabase.removeChannel(realtimeChannel);realtimeChannel=null;}return;}
+ if(!user){currentProfile=null;loginNotifShownForUser=null;notifDismissed=false;if($('loginNotifBanner'))$('loginNotifBanner').classList.add('hidden');if($('notifToggleBtn'))$('notifToggleBtn').classList.add('hidden');$('authView').classList.remove('hidden');$('appView').classList.add('hidden');if(realtimeChannel){await supabase.removeChannel(realtimeChannel);realtimeChannel=null;}return;}
  try{
   currentProfile=await loadProfile(user);
   if(currentProfile.isActive===false){
@@ -387,7 +408,140 @@ async function loadAllData(){
  if(ae)throw ae;if(re)throw re;
  accessories=(a||[]).map(x=>({id:x.id,name:x.name,model:x.model,variant:x.variant,category:x.category,partNumber:x.part_number,price:Number(x.price||0),imageUrl:x.image_url||null,notes:x.notes,active:x.active,createdBy:x.created_by,createdByName:x.created_by_name,createdAt:x.created_at}));
  requests=(r||[]).map(x=>({id:x.id,requestNo:x.request_no,year:x.request_year,model:x.model,variant:x.variant,vehicleNo:x.vehicle_no,chassisNo:x.chassis_no,customerName:x.customer_name,mobile:x.mobile,rmName:x.rm_name,srmName:x.srm_name,smName:x.sm_name,remarks:x.remarks,note:x.note,items:x.items||[],status:x.status,createdBy:x.created_by,createdByName:x.created_by_name,createdAt:x.created_at,updatedAt:x.updated_at,issuedBy:x.issued_by,issuedByName:x.issued_by_name,issuedAt:x.issued_at,grossTotal:Number(x.gross_total||0),discountType:x.discount_type||'none',discountInput:Number(x.discount_input||0),discountAmount:Number(x.discount_amount||0),effectiveDiscountPct:Number(x.effective_discount_pct||0),netTotal:Number(x.net_total||0),approvalStatus:x.approval_status||'not_required',approvalLevel:Number(x.approval_level||0),approvalRole:x.approval_role,approvalNote:x.approval_note,authorityOfferPct:x.authority_offer_pct==null?null:Number(x.authority_offer_pct),finalDiscountPct:x.final_discount_pct==null?null:Number(x.final_discount_pct),negotiationStatus:x.negotiation_status||'none',quotationNo:x.quotation_no,rmId:x.rm_id,srmId:x.srm_id,smId:x.sm_id}));
+
+async function buildUserNotifications(){
+ const items=[];
+ const rr=role().toUpperCase();
+ const rLower=role().toLowerCase();
+
+ // 1. Pending account role assignment
+ if(rr==='PENDING'){
+  items.push({
+   id:'pending-role',
+   title:'Account Awaiting Role Assignment',
+   detail:'Your account is currently Pending. Please contact Admin to assign your role.',
+   actionLabel:null,
+   onClick:null
+  });
+  return items;
+ }
+
+ // 2. Discount approvals pending for approval authorities (or Admin)
+ if(canApprove()){
+  const pendingApprovals=requests.filter(r=>r.approvalStatus==='pending'&&(rLower==='admin'||String(r.approvalRole||'').toLowerCase()===rLower));
+  pendingApprovals.forEach(r=>{
+   items.push({
+    id:`appr-${r.id}`,
+    title:`Discount Approval Pending: ${r.requestNo}`,
+    detail:`${r.model} / ${r.variant} • ${r.customerName||'Customer'} • Requested ${Number(r.effectiveDiscountPct||0).toFixed(2)}% (${money(r.discountAmount)})`,
+    actionLabel:'Review',
+    onClick:`showPage('approvals');setTimeout(()=>openApprovalRequest('${r.id}'),80)`
+   });
+  });
+ }
+
+ // 3. RM / Creator notifications: Authority counter-offer, Approved, or Rejected discount
+ const myReqs=requests.filter(r=>String(r.createdBy)===String(currentUser?.id));
+ myReqs.forEach(r=>{
+  if(r.approvalStatus==='pending'&&r.authorityOfferPct!=null){
+   items.push({
+    id:`offer-${r.id}`,
+    title:`Counter-Offer Received: ${r.requestNo}`,
+    detail:`Approval authority offered ${Number(r.authorityOfferPct).toFixed(2)}% discount (you requested ${Number(r.effectiveDiscountPct||0).toFixed(2)}%).`,
+    actionLabel:'Respond',
+    onClick:`showPage('requests');setTimeout(()=>openRequest('${r.id}'),80)`
+   });
+  } else if(r.approvalStatus==='approved'&&r.discountAmount>0){
+   items.push({
+    id:`approved-${r.id}`,
+    title:`Discount Approved: ${r.requestNo}`,
+    detail:`${r.model} / ${r.variant} • Final Net: ${money(r.netTotal)}. Ready to print quotation.`,
+    actionLabel:'View',
+    onClick:`showPage('requests');setTimeout(()=>openRequest('${r.id}'),80)`
+   });
+  } else if(r.approvalStatus==='rejected'){
+   items.push({
+    id:`rejected-${r.id}`,
+    title:`Discount Rejected: ${r.requestNo}`,
+    detail:`${r.model} / ${r.variant}${r.approvalNote?' • Note: '+r.approvalNote:''}`,
+    actionLabel:'View',
+    onClick:`showPage('requests');setTimeout(()=>openRequest('${r.id}'),80)`
+   });
+  }
+ });
+
+ // 4. Department / Issue Desk: Pending or Partial requests awaiting issue
+ if(isDepartment()){
+  const toIssue=requests.filter(r=>r.status!=='Completed');
+  if(toIssue.length){
+   items.push({
+    id:'issue-desk-pending',
+    title:`${toIssue.length} Request(s) Pending Issue at Store`,
+    detail:`${toIssue.slice(0,3).map(x=>x.requestNo).join(', ')}${toIssue.length>3?' ...':''}`,
+    actionLabel:'Open Issue Desk',
+    onClick:`showPage('department')`
+   });
+  }
+ }
+
+ // 5. Admin: New users with 'pending' role waiting for assignment
+ if(rLower==='admin'){
+  const {data:pendingUsers}=await supabase.from('profiles').select('id,full_name,email').eq('role','pending');
+  if(pendingUsers&&pendingUsers.length){
+   items.push({
+    id:'admin-pending-users',
+    title:`${pendingUsers.length} User(s) Waiting for Role Assignment`,
+    detail:pendingUsers.slice(0,3).map(u=>u.full_name||u.email).join(', ')+(pendingUsers.length>3?' ...':''),
+    actionLabel:'Manage Users',
+    onClick:`showPage('users')`
+   });
+  }
+ }
+
+ return items;
+}
+
+async function refreshUserNotifications(onLogin=false){
+ try{
+  if(!currentUser||!currentProfile)return;
+  const items=await buildUserNotifications();
+  const btn=$('notifToggleBtn'),badge=$('notifCountBadge'),banner=$('loginNotifBanner'),listEl=$('loginNotifList'),bCount=$('notifBannerCount');
+  if(btn&&badge){
+   btn.classList.remove('hidden');
+   badge.textContent=items.length;
+  }
+  if(!banner||!listEl)return;
+  if(!items.length){
+   banner.classList.add('hidden');
+   return;
+  }
+  if(bCount)bCount.textContent=items.length;
+  listEl.innerHTML=items.map(it=>`<div class="notif-item"><div><div class="notif-item-text"><b>${esc(it.title)}</b></div><div class="notif-item-meta">${esc(it.detail||'')}</div></div>${it.actionLabel&&it.onClick?`<button class="secondary" style="padding:6px 11px;font-size:12px" onclick="${it.onClick}">${esc(it.actionLabel)}</button>`:''}</div>`).join('');
+  if(onLogin){
+   notifDismissed=false;
+   banner.classList.remove('hidden');
+   toast(`You have ${items.length} notification${items.length>1?'s':''}.`);
+  } else if(!notifDismissed){
+   banner.classList.remove('hidden');
+  }
+ }catch(e){console.warn('Notification check skipped:',e);}
+}
+if($('notifToggleBtn'))$('notifToggleBtn').onclick=()=>{
+ const banner=$('loginNotifBanner');
+ if(!banner)return;
+ const willShow=banner.classList.contains('hidden');
+ notifDismissed=!willShow;
+ banner.classList.toggle('hidden',!willShow);
+};
+if($('dismissNotifBtn'))$('dismissNotifBtn').onclick=()=>{
+ notifDismissed=true;
+ $('loginNotifBanner').classList.add('hidden');
+};
+
  renderCatalog();renderRequestCatalog();renderRequestTables();fillModelOptions();renderDashboard();
+ const isFirstLoginCheck=loginNotifShownForUser!==currentUser.id;
+ if(isFirstLoginCheck)loginNotifShownForUser=currentUser.id;
+ await refreshUserNotifications(isFirstLoginCheck);
 }
 window.showPage=page=>{
  const rr=role().toUpperCase();
