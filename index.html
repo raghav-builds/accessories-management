@@ -1,8 +1,3 @@
-
-
-
-HTML icon
-index
 <!doctype html>
 <html lang="en">
 <head>
@@ -222,14 +217,14 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
      <div class="field"><label>Vehicle Model *</label><input id="accModel" list="modelOptions" placeholder="e.g. Swift"></div>
      <div class="field"><label>Variant *</label><input id="accVariant" placeholder="e.g. VXi or All"></div>
      <div class="field"><label>Category</label><input id="accCategory" placeholder="Interior / Exterior / Utility"></div>
-     <div class="field"><label>Part Number *</label><input id="accPart" placeholder="Unique part number"></div>
+     <div class="field"><label>Part Number</label><input id="accPart" placeholder="Optional; must be unique if entered"></div>
      <div class="field"><label>Price (₹) *</label><input id="accPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
      <div class="field"><label>Notes (optional)</label><input id="accNotes" placeholder="Description"></div>
      <div class="field"><label>Accessory Photo</label><input id="accImage" type="file" accept="image/*"><span class="small muted">JPG, PNG or WEBP. Photo is stored with this accessory.</span></div>
     </div><div class="right"><button id="addAccessoryBtn">＋ Add Accessory</button></div></div>
     <div class="panel hidden" id="editAccessoryPanel">
      <div class="pagehead">
-      <div><h2 style="margin:0">Edit Accessory</h2><div class="small muted">Modify rate/price or details (Part Number must be unique)</div></div>
+      <div><h2 style="margin:0">Edit Accessory</h2><div class="small muted">Modify rate/price or details (Part Number can be blank, but must be unique if entered)</div></div>
       <button class="secondary" id="cancelEditAccessoryBtn">Cancel</button>
      </div>
      <input type="hidden" id="editAccId">
@@ -238,14 +233,14 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
       <div class="field"><label>Vehicle Model *</label><input id="editAccModel" list="modelOptions" placeholder="e.g. Swift"></div>
       <div class="field"><label>Variant *</label><input id="editAccVariant" placeholder="e.g. VXi or All"></div>
       <div class="field"><label>Category</label><input id="editAccCategory" placeholder="Interior / Exterior / Utility"></div>
-      <div class="field"><label>Part Number *</label><input id="editAccPart" placeholder="Unique part number"></div>
+      <div class="field"><label>Part Number</label><input id="editAccPart" placeholder="Optional; must be unique if entered"></div>
       <div class="field"><label>Price (₹) *</label><input id="editAccPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
       <div class="field"><label>Notes (optional)</label><input id="editAccNotes" placeholder="Description"></div>
       <div class="field"><label>Replace Photo (optional)</label><input id="editAccImage" type="file" accept="image/*"><span class="small muted">Leave empty to keep existing photo.</span></div>
      </div>
      <div class="right"><button id="saveEditAccessoryBtn">Save Changes</button></div>
     </div>
-    <div class="panel"><h2>Excel Bulk Import</h2><p class="small muted">Required Excel columns: Accessory Name, Model, Part Number, Price. Optional columns: Variant, Category, Notes, Image File. Rows are matched by unique Part Number — existing Part Numbers will be updated (including Price/Rate) and new Part Numbers will be added.</p><div class="toolbar"><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"><input id="importImages" type="file" accept="image/*" multiple><button id="importExcelBtn">Import Excel + Photos</button><button class="secondary" id="downloadTemplateBtn">Download Template</button></div><div class="small muted">Optional photos: if you want to import photos, put each filename in Image File (example: seat-cover.jpg) and select the matching image files. You can also import without any photos.</div></div>
+    <div class="panel"><h2>Excel Bulk Import</h2><p class="small muted">Required Excel columns: Accessory Name, Model, Price. Optional columns: Part Number (can be blank, but must be unique if provided), Variant, Category, Notes, Image File. Rows with a Part Number are matched by Part Number to update existing items or insert new ones; rows without a Part Number are added as new items.</p><div class="toolbar"><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"><input id="importImages" type="file" accept="image/*" multiple><button id="importExcelBtn">Import Excel + Photos</button><button class="secondary" id="downloadTemplateBtn">Download Template</button></div><div class="small muted">Optional photos: if you want to import photos, put each filename in Image File (example: seat-cover.jpg) and select the matching image files. You can also import without any photos.</div></div>
     <div class="panel"><h2>Accessories Catalogue</h2><div class="toolbar"><input id="catalogSearch" placeholder="Search name, model, variant, part no..."><select id="catalogModelFilter"><option value="all">All Models</option></select></div><div id="catalogTable" class="table-wrap"><div class="empty">Loading catalogue...</div></div></div>
    </section>
    <section id="department" class="section">
@@ -532,10 +527,12 @@ $('saveEditAccessoryBtn').onclick=async()=>{
   const variant=$('editAccVariant').value.trim();
   const partNumber=$('editAccPart').value.trim();
   const price=Number($('editAccPrice').value);
-  if(!name||!model||!variant||!partNumber)throw Error('Accessory Name, Model, Variant and Part Number are required.');
+  if(!name||!model||!variant)throw Error('Accessory Name, Model and Variant are required.');
   if(!Number.isFinite(price)||price<0)throw Error('Please enter a valid price.');
-  const duplicatePart=accessories.some(a=>String(a.id)!==String(id)&&norm(a.partNumber)===norm(partNumber));
-  if(duplicatePart)throw Error('Another accessory already uses this Part Number.');
+  if(partNumber){
+   const duplicatePart=accessories.some(a=>String(a.id)!==String(id)&&norm(a.partNumber)===norm(partNumber));
+   if(duplicatePart)throw Error('Another accessory already uses this Part Number.');
+  }
   const payload={
    name,
    model,
@@ -560,9 +557,11 @@ $('saveEditAccessoryBtn').onclick=async()=>{
 
 $('addAccessoryBtn').onclick=async()=>{try{
  const name=$('accName').value.trim(),model=$('accModel').value.trim(),variant=$('accVariant').value.trim(),partNumber=$('accPart').value.trim();
- if(!name||!model||!variant||!partNumber)throw Error('Accessory Name, Model, Variant and Part Number are required.');
- const duplicatePart=accessories.some(a=>norm(a.partNumber)===norm(partNumber));
- if(duplicatePart)throw Error('This Part Number already exists in the catalogue.');
+ if(!name||!model||!variant)throw Error('Accessory Name, Model and Variant are required.');
+ if(partNumber){
+  const duplicatePart=accessories.some(a=>norm(a.partNumber)===norm(partNumber));
+  if(duplicatePart)throw Error('This Part Number already exists in the catalogue.');
+ }
  const imageFile=$('accImage').files[0]||null;const imageUrl=await uploadAccessoryImage(imageFile,model,name);const {error}=await supabase.from('accessories').insert({name,model,variant,category:$('accCategory').value.trim(),part_number:partNumber,price:Number($('accPrice').value||0),image_url:imageUrl,notes:$('accNotes').value.trim(),active:true,created_by:currentUser.id,created_by_name:currentProfile.name||currentUser.email});if(error)throw error;
  ['accName','accModel','accVariant','accCategory','accPart','accPrice','accNotes'].forEach(id=>$(id).value='');$('accImage').value='';await loadAllData();toast('Accessory added to shared catalogue.');
  }catch(e){toast(errorText(e))}};
@@ -612,12 +611,15 @@ $('importExcelBtn').onclick=async()=>{try{
   const get=(...keys)=>{for(const k of keys){const found=Object.keys(row).find(x=>norm(x)===norm(k));if(found)return row[found]}return ''};
   const name=String(get('Accessory Name','Name')).trim(),model=String(get('Model')).trim(),variant=String(get('Variant')||'').trim(),partNumber=String(get('Part Number','Part No','PartNo')||'').trim(),priceRaw=get('Price','Unit Price'),price=Number(priceRaw),imageFileName=String(get('Image File','Image Filename','Photo')||'').trim();
   const partKey=norm(partNumber);
-  // Accessory Name, Model, Part Number and Price are required; duplicate Part Numbers in the same file are skipped.
-  if(!name||!model||!partKey||priceRaw===''||priceRaw===null||priceRaw===undefined||!Number.isFinite(price)||price<0||seenPartNumbers.has(partKey)){skipped++;continue}
-  seenPartNumbers.add(partKey);
+  // Accessory Name, Model and Price are required; Part Number can be empty, but if present must not be duplicate in the file.
+  if(!name||!model||priceRaw===''||priceRaw===null||priceRaw===undefined||!Number.isFinite(price)||price<0){skipped++;continue}
+  if(partKey){
+   if(seenPartNumbers.has(partKey)){skipped++;continue}
+   seenPartNumbers.add(partKey);
+  }
   let imageUrl=null;if(imageFileName){const img=imageMap.get(norm(imageFileName));if(img){imageUrl=await uploadAccessoryImage(img,model,name);photos++;}}
-  const payload={name,model,variant,category:String(get('Category')||''),part_number:partNumber,price,notes:String(get('Notes')||''),active:true,created_by:currentUser.id,created_by_name:currentProfile.name||currentUser.email};if(imageUrl)payload.image_url=imageUrl;
-  const existing=accessories.find(a=>norm(a.partNumber)===partKey);
+  const payload={name,model,variant,category:String(get('Category')||''),part_number:partNumber||null,price,notes:String(get('Notes')||''),active:true,created_by:currentUser.id,created_by_name:currentProfile.name||currentUser.email};if(imageUrl)payload.image_url=imageUrl;
+  const existing=partKey?accessories.find(a=>norm(a.partNumber)===partKey):null;
   const q=existing?await supabase.from('accessories').update(payload).eq('id',existing.id):await supabase.from('accessories').insert(payload);if(q.error)throw q.error;done++;
  }
  await loadAllData();toast(`${done} accessories imported/updated; ${photos} photos uploaded; ${skipped} rows skipped.`);
