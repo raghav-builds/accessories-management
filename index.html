@@ -1,3 +1,8 @@
+
+
+
+HTML icon
+index
 <!doctype html>
 <html lang="en">
 <head>
@@ -211,19 +216,37 @@ th{background:#f5f6ff;color:#4b5680}.pill{border-radius:8px}
     <div id="reportResults" class="table-wrap"><div class="empty">Choose filters and generate report.</div></div><h2 style="margin-top:18px">MSGA Team Summary</h2><div id="reportTeamSummary" class="table-wrap"></div></div>
    </section>
    <section id="catalog" class="section">
-    <div class="pagehead"><div><h1>Accessories Master</h1><div class="muted small">All signed-in users can add accessories to the shared catalogue</div></div></div>
+    <div class="pagehead"><div><h1>Accessories Master</h1><div class="muted small">All signed-in users can add accessories to the shared catalogue (Part Number must be unique)</div></div></div>
     <div class="panel"><h2>Add New Accessory</h2><div class="grid3">
      <div class="field"><label>Accessory Name *</label><input id="accName" placeholder="e.g. Seat Cover"></div>
      <div class="field"><label>Vehicle Model *</label><input id="accModel" list="modelOptions" placeholder="e.g. Swift"></div>
      <div class="field"><label>Variant *</label><input id="accVariant" placeholder="e.g. VXi or All"></div>
      <div class="field"><label>Category</label><input id="accCategory" placeholder="Interior / Exterior / Utility"></div>
-     <div class="field"><label>Part Number (optional)</label><input id="accPart" placeholder="Part number"></div>
+     <div class="field"><label>Part Number *</label><input id="accPart" placeholder="Unique part number"></div>
      <div class="field"><label>Price (₹) *</label><input id="accPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
      <div class="field"><label>Notes (optional)</label><input id="accNotes" placeholder="Description"></div>
      <div class="field"><label>Accessory Photo</label><input id="accImage" type="file" accept="image/*"><span class="small muted">JPG, PNG or WEBP. Photo is stored with this accessory.</span></div>
     </div><div class="right"><button id="addAccessoryBtn">＋ Add Accessory</button></div></div>
-    <div class="panel"><h2>Excel Bulk Import</h2><p class="small muted">Required Excel columns: Accessory Name, Model, Price. Optional columns: Variant, Category, Part Number, Notes, Image File. Variant, Part Number and photos are optional; missing values will be saved blank and a placeholder will be shown when no photo is available. Existing same Name + Model + Variant rows will be updated.</p><div class="toolbar"><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"><input id="importImages" type="file" accept="image/*" multiple><button id="importExcelBtn">Import Excel + Photos</button><button class="secondary" id="downloadTemplateBtn">Download Template</button></div><div class="small muted">Optional photos: if you want to import photos, put each filename in Image File (example: seat-cover.jpg) and select the matching image files. You can also import without any photos.</div></div>
-    <div class="panel"><h2>Accessories Catalogue</h2><div class="toolbar"><input id="catalogSearch" placeholder="Search name, model, variant..."><select id="catalogModelFilter"><option value="all">All Models</option></select></div><div id="catalogTable" class="table-wrap"><div class="empty">Loading catalogue...</div></div></div>
+    <div class="panel hidden" id="editAccessoryPanel">
+     <div class="pagehead">
+      <div><h2 style="margin:0">Edit Accessory</h2><div class="small muted">Modify rate/price or details (Part Number must be unique)</div></div>
+      <button class="secondary" id="cancelEditAccessoryBtn">Cancel</button>
+     </div>
+     <input type="hidden" id="editAccId">
+     <div class="grid3">
+      <div class="field"><label>Accessory Name *</label><input id="editAccName" placeholder="e.g. Seat Cover"></div>
+      <div class="field"><label>Vehicle Model *</label><input id="editAccModel" list="modelOptions" placeholder="e.g. Swift"></div>
+      <div class="field"><label>Variant *</label><input id="editAccVariant" placeholder="e.g. VXi or All"></div>
+      <div class="field"><label>Category</label><input id="editAccCategory" placeholder="Interior / Exterior / Utility"></div>
+      <div class="field"><label>Part Number *</label><input id="editAccPart" placeholder="Unique part number"></div>
+      <div class="field"><label>Price (₹) *</label><input id="editAccPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label>Notes (optional)</label><input id="editAccNotes" placeholder="Description"></div>
+      <div class="field"><label>Replace Photo (optional)</label><input id="editAccImage" type="file" accept="image/*"><span class="small muted">Leave empty to keep existing photo.</span></div>
+     </div>
+     <div class="right"><button id="saveEditAccessoryBtn">Save Changes</button></div>
+    </div>
+    <div class="panel"><h2>Excel Bulk Import</h2><p class="small muted">Required Excel columns: Accessory Name, Model, Part Number, Price. Optional columns: Variant, Category, Notes, Image File. Rows are matched by unique Part Number — existing Part Numbers will be updated (including Price/Rate) and new Part Numbers will be added.</p><div class="toolbar"><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"><input id="importImages" type="file" accept="image/*" multiple><button id="importExcelBtn">Import Excel + Photos</button><button class="secondary" id="downloadTemplateBtn">Download Template</button></div><div class="small muted">Optional photos: if you want to import photos, put each filename in Image File (example: seat-cover.jpg) and select the matching image files. You can also import without any photos.</div></div>
+    <div class="panel"><h2>Accessories Catalogue</h2><div class="toolbar"><input id="catalogSearch" placeholder="Search name, model, variant, part no..."><select id="catalogModelFilter"><option value="all">All Models</option></select></div><div id="catalogTable" class="table-wrap"><div class="empty">Loading catalogue...</div></div></div>
    </section>
    <section id="department" class="section">
     <div class="pagehead"><div><h1>Accessories Issue Desk</h1><div class="muted small">Enter the quantity physically issued from store</div></div></div>
@@ -284,6 +307,7 @@ function errorText(e) {
   if (/Password should be/i.test(m)) return 'Password must contain at least 6 characters.';
   if (/row-level security policy/i.test(m)) return 'Access denied by RLS policy. Check your Supabase table policies and user role.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Network or Supabase connection problem. Check your Project URL and publishable key.';
+  if (/duplicate key value|unique constraint/i.test(m)) return 'Part Number must be unique. Another accessory already uses this Part Number.';
   return m;
 }
 async function loadProfile(user){
@@ -468,12 +492,78 @@ async function uploadAccessoryImage(file, model, name){
  const {data}=supabase.storage.from('accessory-images').getPublicUrl(path);
  return data.publicUrl;
 }
-function renderCatalog(){const term=norm($('catalogSearch')?.value);const model=$('catalogModelFilter')?.value||'all';const list=accessories.filter(a=>(model==='all'||a.model===model)&&(!term||[a.name,a.model,a.variant,a.category,a.partNumber].some(v=>norm(v).includes(term))));$('catalogTable').innerHTML=list.length?`<table><thead><tr><th>Photo</th><th>Accessory</th><th>Model</th><th>Variant</th><th>Category</th><th>Part No.</th><th>Price</th><th>Added By</th></tr></thead><tbody>${list.map(a=>`<tr><td>${a.imageUrl?`<img class="thumb" src="${esc(a.imageUrl)}" alt="${esc(a.name)}">`:`<span class="muted small">No photo</span>`}</td><td><b>${esc(a.name)}</b></td><td>${esc(a.model)}</td><td>${esc(a.variant)}</td><td>${esc(a.category||'-')}</td><td>${esc(a.partNumber||'-')}</td><td class="price">${money(a.price)}</td><td>${esc(a.createdByName||'-')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No accessories in catalogue. Add the first accessory above.</div>'}
+function renderCatalog(){
+ const term=norm($('catalogSearch')?.value);
+ const model=$('catalogModelFilter')?.value||'all';
+ const isAdmin=role().toLowerCase()==='admin';
+ const list=accessories.filter(a=>(model==='all'||a.model===model)&&(!term||[a.name,a.model,a.variant,a.category,a.partNumber].some(v=>norm(v).includes(term))));
+ $('catalogTable').innerHTML=list.length
+  ?`<table><thead><tr><th>Photo</th><th>Accessory</th><th>Model</th><th>Variant</th><th>Category</th><th>Part No.</th><th>Price</th><th>Added By</th>${isAdmin?'<th>Action</th>':''}</tr></thead><tbody>${list.map(a=>`<tr><td>${a.imageUrl?`<img class="thumb" src="${esc(a.imageUrl)}" alt="${esc(a.name)}">`:`<span class="muted small">No photo</span>`}</td><td><b>${esc(a.name)}</b></td><td>${esc(a.model)}</td><td>${esc(a.variant)}</td><td>${esc(a.category||'-')}</td><td>${esc(a.partNumber||'-')}</td><td class="price">${money(a.price)}</td><td>${esc(a.createdByName||'-')}</td>${isAdmin?`<td><button class="secondary" onclick="openEditAccessory('${a.id}')">Edit</button></td>`:''}</tr>`).join('')}</tbody></table>`
+  :'<div class="empty">No accessories in catalogue. Add the first accessory above.</div>';
+}
 $('catalogSearch').addEventListener('input',renderCatalog);$('catalogModelFilter').addEventListener('change',renderCatalog);
+
+window.openEditAccessory=id=>{
+ if(role().toLowerCase()!=='admin')return toast('Admin access required.');
+ const a=accessories.find(x=>String(x.id)===String(id));
+ if(!a)return;
+ $('editAccId').value=a.id;
+ $('editAccName').value=a.name||'';
+ $('editAccModel').value=a.model||'';
+ $('editAccVariant').value=a.variant||'';
+ $('editAccCategory').value=a.category||'';
+ $('editAccPart').value=a.partNumber||'';
+ $('editAccPrice').value=Number(a.price||0);
+ $('editAccNotes').value=a.notes||'';
+ $('editAccImage').value='';
+ $('editAccessoryPanel').classList.remove('hidden');
+ $('editAccessoryPanel').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('cancelEditAccessoryBtn').onclick=()=>{
+ $('editAccessoryPanel').classList.add('hidden');
+ $('editAccId').value='';
+};
+$('saveEditAccessoryBtn').onclick=async()=>{
+ try{
+  if(role().toLowerCase()!=='admin')throw Error('Admin only.');
+  const id=$('editAccId').value;
+  const name=$('editAccName').value.trim();
+  const model=$('editAccModel').value.trim();
+  const variant=$('editAccVariant').value.trim();
+  const partNumber=$('editAccPart').value.trim();
+  const price=Number($('editAccPrice').value);
+  if(!name||!model||!variant||!partNumber)throw Error('Accessory Name, Model, Variant and Part Number are required.');
+  if(!Number.isFinite(price)||price<0)throw Error('Please enter a valid price.');
+  const duplicatePart=accessories.some(a=>String(a.id)!==String(id)&&norm(a.partNumber)===norm(partNumber));
+  if(duplicatePart)throw Error('Another accessory already uses this Part Number.');
+  const payload={
+   name,
+   model,
+   variant,
+   category:$('editAccCategory').value.trim(),
+   part_number:partNumber,
+   price,
+   notes:$('editAccNotes').value.trim()
+  };
+  const imageFile=$('editAccImage').files[0]||null;
+  if(imageFile){
+   payload.image_url=await uploadAccessoryImage(imageFile,model,name);
+  }
+  const {error}=await supabase.from('accessories').update(payload).eq('id',id);
+  if(error)throw error;
+  $('editAccessoryPanel').classList.add('hidden');
+  $('editAccId').value='';
+  await loadAllData();
+  toast('Accessory updated successfully.');
+ }catch(e){toast(errorText(e));}
+};
+
 $('addAccessoryBtn').onclick=async()=>{try{
- const name=$('accName').value.trim(),model=$('accModel').value.trim(),variant=$('accVariant').value.trim();if(!name||!model||!variant)throw Error('Accessory Name, Model and Variant are required.');
- const duplicate=accessories.some(a=>norm(a.name)===norm(name)&&norm(a.model)===norm(model)&&norm(a.variant)===norm(variant));if(duplicate)throw Error('This accessory already exists for this model and variant.');
- const imageFile=$('accImage').files[0]||null;const imageUrl=await uploadAccessoryImage(imageFile,model,name);const {error}=await supabase.from('accessories').insert({name,model,variant,category:$('accCategory').value.trim(),part_number:$('accPart').value.trim(),price:Number($('accPrice').value||0),image_url:imageUrl,notes:$('accNotes').value.trim(),active:true,created_by:currentUser.id,created_by_name:currentProfile.name||currentUser.email});if(error)throw error;
+ const name=$('accName').value.trim(),model=$('accModel').value.trim(),variant=$('accVariant').value.trim(),partNumber=$('accPart').value.trim();
+ if(!name||!model||!variant||!partNumber)throw Error('Accessory Name, Model, Variant and Part Number are required.');
+ const duplicatePart=accessories.some(a=>norm(a.partNumber)===norm(partNumber));
+ if(duplicatePart)throw Error('This Part Number already exists in the catalogue.');
+ const imageFile=$('accImage').files[0]||null;const imageUrl=await uploadAccessoryImage(imageFile,model,name);const {error}=await supabase.from('accessories').insert({name,model,variant,category:$('accCategory').value.trim(),part_number:partNumber,price:Number($('accPrice').value||0),image_url:imageUrl,notes:$('accNotes').value.trim(),active:true,created_by:currentUser.id,created_by_name:currentProfile.name||currentUser.email});if(error)throw error;
  ['accName','accModel','accVariant','accCategory','accPart','accPrice','accNotes'].forEach(id=>$(id).value='');$('accImage').value='';await loadAllData();toast('Accessory added to shared catalogue.');
  }catch(e){toast(errorText(e))}};
 function renderRequestCatalog(){
@@ -509,22 +599,25 @@ function updatePricePreview(){const chosen=[...document.querySelectorAll('.acc-c
 $('discountType').addEventListener('change',updatePricePreview);$('discountInput').addEventListener('input',updatePricePreview);
 const oldUpdateCount=window.updateSelectedCount;window.updateSelectedCount=()=>{oldUpdateCount();updatePricePreview()};
 $('requestCatalog').addEventListener('input',e=>{if(e.target.matches('.qty'))updatePricePreview()});
-// Excel import: expected headers are shown above the file picker.
-$('downloadTemplateBtn').onclick=()=>{const ws=XLSX.utils.json_to_sheet([{'Accessory Name':'Seat Cover','Model':'Swift','Price':12500,'Variant':'','Category':'Interior','Part Number':'','Notes':'Sample','Image File':''}]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Accessories');XLSX.writeFile(wb,'Accessories_Import_Template.xlsx')};
+// Excel import: matched by unique Part Number so existing items/rates update cleanly.
+$('downloadTemplateBtn').onclick=()=>{const ws=XLSX.utils.json_to_sheet([{'Accessory Name':'Seat Cover','Model':'Swift','Part Number':'990J0M74T00-010','Price':12500,'Variant':'','Category':'Interior','Notes':'Sample','Image File':''}]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Accessories');XLSX.writeFile(wb,'Accessories_Import_Template.xlsx')};
 $('importExcelBtn').onclick=async()=>{try{
  if(role().toLowerCase()!=='admin')throw Error('Only Admin can bulk import accessories.');
  const f=$('excelFile').files[0];if(!f)throw Error('Please select an Excel file.');
  const imageFiles=[...($('importImages').files||[])];const imageMap=new Map(imageFiles.map(x=>[norm(x.name),x]));
  const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});if(!rows.length)throw Error('Excel sheet is empty.');
  let done=0,photos=0,skipped=0;
+ const seenPartNumbers=new Set();
  for(const row of rows){
   const get=(...keys)=>{for(const k of keys){const found=Object.keys(row).find(x=>norm(x)===norm(k));if(found)return row[found]}return ''};
-  const name=String(get('Accessory Name','Name')).trim(),model=String(get('Model')).trim(),variant=String(get('Variant')||'').trim(),priceRaw=get('Price','Unit Price'),price=Number(priceRaw),imageFileName=String(get('Image File','Image Filename','Photo')||'').trim();
-  // Only Accessory Name, Model and Price are required. Variant, Part Number and Image are optional.
-  if(!name||!model||priceRaw===''||priceRaw===null||priceRaw===undefined||!Number.isFinite(price)||price<0){skipped++;continue}
+  const name=String(get('Accessory Name','Name')).trim(),model=String(get('Model')).trim(),variant=String(get('Variant')||'').trim(),partNumber=String(get('Part Number','Part No','PartNo')||'').trim(),priceRaw=get('Price','Unit Price'),price=Number(priceRaw),imageFileName=String(get('Image File','Image Filename','Photo')||'').trim();
+  const partKey=norm(partNumber);
+  // Accessory Name, Model, Part Number and Price are required; duplicate Part Numbers in the same file are skipped.
+  if(!name||!model||!partKey||priceRaw===''||priceRaw===null||priceRaw===undefined||!Number.isFinite(price)||price<0||seenPartNumbers.has(partKey)){skipped++;continue}
+  seenPartNumbers.add(partKey);
   let imageUrl=null;if(imageFileName){const img=imageMap.get(norm(imageFileName));if(img){imageUrl=await uploadAccessoryImage(img,model,name);photos++;}}
-  const payload={name,model,variant,category:String(get('Category')||''),part_number:String(get('Part Number','Part No')||''),price,notes:String(get('Notes')||''),active:true,created_by:currentUser.id,created_by_name:currentProfile.name||currentUser.email};if(imageUrl)payload.image_url=imageUrl;
-  const existing=accessories.find(a=>norm(a.name)===norm(name)&&norm(a.model)===norm(model)&&norm(a.variant||'')===norm(variant));
+  const payload={name,model,variant,category:String(get('Category')||''),part_number:partNumber,price,notes:String(get('Notes')||''),active:true,created_by:currentUser.id,created_by_name:currentProfile.name||currentUser.email};if(imageUrl)payload.image_url=imageUrl;
+  const existing=accessories.find(a=>norm(a.partNumber)===partKey);
   const q=existing?await supabase.from('accessories').update(payload).eq('id',existing.id):await supabase.from('accessories').insert(payload);if(q.error)throw q.error;done++;
  }
  await loadAllData();toast(`${done} accessories imported/updated; ${photos} photos uploaded; ${skipped} rows skipped.`);
